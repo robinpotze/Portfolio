@@ -8,6 +8,7 @@ import DceIcon from '@/assets/icons/DCE.svg?react';
 import GatIcon from '@/assets/icons/GAT.svg?react';
 import MrkIcon from '@/assets/icons/MRK.svg?react';
 
+// Shown on the About page; the bio also opens the CV
 export const ABOUT_INTRO = {
     name: 'Robin Potze',
     role: 'DIGITAL ARTIST / CREATIVE DEVELOPER',
@@ -83,7 +84,7 @@ export const ABOUT_DATA = {
         {
             school: 'Hanze',
             icon: GatIcon,
-            course: 'Communication & Multimedia Design - Game Design, Bsc.',
+            course: 'Communication & Multimedia Design - Game Design, BSc',
             date: '2017-2022',
         },
     ],

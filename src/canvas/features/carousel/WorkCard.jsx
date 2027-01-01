@@ -3,6 +3,7 @@ import { FLOAT_CONFIG } from '@config/animation.config';
 import { Float, Text, useCursor, useTexture } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { getCSSColorRGBA, getCSSVariable } from '@utils/cssUtils';
+import { averageLuminance } from '@utils/imageUtils';
 import { useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { CARD_HEIGHT, CARD_WIDTH } from './cardGeometry';
@@ -29,6 +30,9 @@ const TITLE_FONT = '/assets/fonts/Orbitron/static/Orbitron-Medium.ttf';
 // A card takes pointer events once it is at least half formed.
 const HIT_DISSOLVE = 0.5;
 
+// The skill tags sit back a little behind the title; text opacities are written per frame, so the base lives here.
+const TAGS_OPACITY = 0.8;
+
 // Raycasting ignores `visible`, so a hidden card (or one inside the hidden rig) must not take pointer events.
 function isShown(object) {
     for (let o = object; o; o = o.parent) {
@@ -45,6 +49,7 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
     const overlayRef = useRef();
     const overlayMaterialRef = useRef();
     const textRefs = useRef([]);
+    const tagsRef = useRef();
     const dissolveRef = useRef(0);
     const hoverRef = useRef(0);
     const [hovered, setHovered] = useState(false);
@@ -56,6 +61,8 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
     const { data, key: pageKey } = item;
     const texture = useTexture(data.banner || '/assets/img/logo/logo.png');
     const textureSize = useMemo(() => new THREE.Vector2(texture.image?.width ?? 1, texture.image?.height ?? 1), [texture]);
+    const bannerLuma = useMemo(() => averageLuminance(texture.image), [texture]);
+    const tags = (data.skills || []).join('  ·  ').toUpperCase();
     const position = useMemo(() => calculateCardPosition(index), [index]);
     const rotation = useMemo(() => calculateCardRotation(index), [index]);
     const edgeColor = useMemo(() => {
@@ -89,6 +96,9 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
             if (text) {
                 text.fillOpacity = dissolve;
             }
+        }
+        if (tagsRef.current) {
+            tagsRef.current.fillOpacity = dissolve * TAGS_OPACITY;
         }
         if (overlayRef.current) {
             overlayRef.current.visible = dissolve >= 1;
@@ -133,6 +143,7 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
                         uNoiseTex={noiseTexture}
                         uTextureSize={textureSize}
                         uPlaneSize={PLANE_SIZE}
+                        uBannerLuma={bannerLuma}
                         {...CARD_QUALITY[quality]}
                         toneMapped={false}
                     />
@@ -160,14 +171,29 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
                     <Text {...LABEL} font={TITLE_FONT} fontSize={CARD_HEIGHT * 0.11} position={[0, 0, 0.12]} ref={(el) => (textRefs.current[1] = el)}>
                         {data?.title || pageKey}
                     </Text>
+                    {data.subtitle && (
+                        <Text
+                            {...LABEL}
+                            font={MONO_FONT}
+                            fontSize={CARD_HEIGHT * 0.05}
+                            position={[0, -CARD_HEIGHT * 0.1, 0.1]}
+                            ref={(el) => (textRefs.current[2] = el)}
+                        >
+                            {data.subtitle.toUpperCase()}
+                        </Text>
+                    )}
                     <Text
                         {...LABEL}
+                        anchorY="top"
                         font={MONO_FONT}
-                        fontSize={CARD_HEIGHT * 0.045}
-                        position={[0, -CARD_HEIGHT * 0.1, 0.1]}
-                        ref={(el) => (textRefs.current[2] = el)}
+                        fontSize={CARD_HEIGHT * 0.032}
+                        maxWidth={CARD_WIDTH * 0.8}
+                        lineHeight={1.5}
+                        textAlign="center"
+                        position={[0, -CARD_HEIGHT * (data.subtitle ? 0.17 : 0.09), 0.1]}
+                        ref={tagsRef}
                     >
-                        {data?.client || ''}
+                        {tags}
                     </Text>
                 </group>
             </group>

@@ -3,10 +3,12 @@ import OfsDecal from '@/assets/decals/OFS.svg?react';
 import PillDecal from '@/assets/decals/PILL.svg?react';
 import SndDecal from '@/assets/decals/SND.svg?react';
 import CrsIcon from '@/assets/icons/CRS.svg?react';
+import PageTitle from '@components/ui/PageTitle/PageTitle';
 import RadialGrid from '@components/ui/RadialText/RadialGrid';
 import RedoAnimText from '@components/ui/RandomText/RedoAnimText';
 import ScrollDown from '@components/ui/ScrollDown';
 import { EASING, REVEAL, STAGGER } from '@config/animation.config';
+import { usePageTransition } from '@hooks/usePageTransition';
 import { motion } from 'motion/react';
 import { useOutletContext } from 'react-router-dom';
 import styles from './Home.module.css';
@@ -41,6 +43,12 @@ const sideItemVariants = {
 
 export default function Home() {
     const { showContent } = useOutletContext();
+    const { navigateWithTransition } = usePageTransition();
+
+    const onViewWork = (e) => {
+        e.preventDefault();
+        navigateWithTransition('/work', 'Work', 'up');
+    };
 
     return (
         <div
@@ -50,6 +58,7 @@ export default function Home() {
                 pointerEvents: showContent ? 'auto' : 'none',
             }}
         >
+            <PageTitle />
             <div className={styles.section}>
                 <div className={styles.content}>
                     <p className={`deco-small ${styles.name}`}>
@@ -67,6 +76,9 @@ export default function Home() {
                     </div>
                     <div className={styles.scrollBottom}>
                         <ScrollDown />
+                        <a className={`deco-tiny ${styles.viewWork}`} href="/work" onClick={onViewWork}>
+                            VIEW WORK
+                        </a>
                     </div>
                 </div>
                 <motion.div className={styles.side} variants={sideContainerVariants} initial="hidden" animate={showContent ? 'visible' : 'hidden'}>

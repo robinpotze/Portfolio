@@ -1,14 +1,19 @@
 const assetPath = '/assets/img/work/pmot/';
 
 export const Data = {
-    id: 4,
+    id: 1,
     title: 'PMOT',
     synopsis: 'Webstore and learning platform design for STEAM education materials.',
     description:
         'My graduation project at Hanze: a redesign of the PMOT webstore for STEAM learning materials, and a new learning platform where teachers share lessons linked to products. I worked alone for about six months, from research to a user-tested Axure prototype.',
+    summary: {
+        project: 'My graduation project: a webstore redesign and a new learning platform for teachers.',
+        role: 'Research, UX and visual design, on my own.',
+        result: 'Users found the prototype much easier to use than the old store. It did not go live.',
+    },
     client: 'PMOT',
     year: 2022,
     software: ['Figma', 'Adobe XD', 'Axure RP', 'Illustrator'],
     skills: ['UX Design', 'User Research', 'Prototyping', 'Information Architecture'],
-    banner: `${assetPath}PMOT Banner.png`,
+    banner: `${assetPath}banner.webp`,
 };

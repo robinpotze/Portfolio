@@ -4,11 +4,13 @@ import { LogoMesh } from '@canvas/features/logo';
 import { LogoParticles } from '@canvas/features/logoParticles';
 import { FibreBeam } from '@canvas/features/streamFibers';
 import { BREAKPOINTS, FLOAT_CONFIG, HOME_WORK, REVEAL, SCENE, SCROLL_THRESHOLDS } from '@config/animation.config';
-import { Float, Text } from '@react-three/drei';
+import { SITE } from '@config/site.config';
+import { Float, Html, Text } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { easeCurve, entryEase } from '@utils/easingFunctions';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import styles from './HomeScene.module.css';
 
 const { clamp, damp, lerp, smoothstep } = THREE.MathUtils;
 
@@ -37,6 +39,9 @@ const GRID_OVERSCAN = 1.15;
 // How far the "ROBIN POTZE" title rises by the end of the home scroll, in background-group units at viewportScale 1.
 const TITLE_RISE = 6;
 
+// The role line under the title is gone after 1 / this of the home scroll.
+const ROLE_LINE_FADE = 4;
+
 /** Value of a keyframe track: before → after over the reveal, then after → end over the scroll. */
 function keyframe([before, after, end], reveal, scroll) {
     return lerp(before, after, reveal) + (end - after) * scroll;
@@ -49,6 +54,7 @@ export default function HomeScene({ segmentsRef, streamRef, startAnimations = tr
     const logoRef = useRef();
     const extrasRef = useRef();
     const titleRef = useRef();
+    const roleLineRef = useRef();
     const [backgroundPaused, setBackgroundPaused] = useState(false);
     const backgroundRef = useRef();
     const subtitleRef = useRef();
@@ -169,6 +175,12 @@ export default function HomeScene({ segmentsRef, streamRef, startAnimations = tr
         if (titleRef.current) {
             titleRef.current.position.y = (morph * TITLE_RISE) / viewportScale;
         }
+        // A DOM overlay, so it fades here instead of with the extras' materials.
+        if (roleLineRef.current) {
+            const opacity = Math.max(0, 1 - scrollProgress * ROLE_LINE_FADE);
+            roleLineRef.current.style.opacity = opacity;
+            roleLineRef.current.style.visibility = opacity > 0 ? 'visible' : 'hidden';
+        }
 
         const subtitle = subtitleRef.current;
         if (subtitle) {
@@ -207,6 +219,10 @@ export default function HomeScene({ segmentsRef, streamRef, startAnimations = tr
                             <Text font="/assets/fonts/Orbitron/static/Orbitron-Medium.ttf" color="#EEE">
                                 ROBIN POTZE
                             </Text>
+                            {/* Role line under the name: rises with it and fades out early in the scroll */}
+                            <Html ref={roleLineRef} position={[0, -(0.9 + 0.15 / viewportScale), 0]} center className={styles.roleLine}>
+                                {SITE.ROLE_LINE}
+                            </Html>
                         </group>
                     </group>
                 )}
