@@ -188,11 +188,14 @@ export default function Contact() {
                 <AnimatePresence>
                     {phase !== 'complete' && (
                         <motion.div className={formClass} variants={formVariants} initial="hidden" animate="visible" exit="exit">
-                            <p className={`deco-tiny ${styles.availability}`}>
-                                {AVAILABILITY_LINES.map((line) => (
-                                    <span key={line}>{line}</span>
-                                ))}
-                            </p>
+                            {/* Only while writing: behind the email panel these lines would stick out of the form */}
+                            {!isIntercept && (
+                                <p className={`deco-tiny ${styles.availability}`}>
+                                    {AVAILABILITY_LINES.map((line) => (
+                                        <span key={line}>{line}</span>
+                                    ))}
+                                </p>
+                            )}
                             <TextInput
                                 label="NAME"
                                 placeholder="USR.NAME"
@@ -219,13 +222,15 @@ export default function Contact() {
                             >
                                 SEND
                             </ActionButton>
-                            <p className={`deco-tiny ${styles.direct}`}>
-                                OR WRITE DIRECTLY: <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a>
-                                <span aria-hidden="true">/</span>
-                                <a href={LINKEDIN.link} target="_blank" rel="noopener noreferrer">
-                                    LINKEDIN
-                                </a>
-                            </p>
+                            {!isIntercept && (
+                                <p className={`deco-tiny ${styles.direct}`}>
+                                    OR WRITE DIRECTLY: <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href={LINKEDIN.link} target="_blank" rel="noopener noreferrer">
+                                        LINKEDIN
+                                    </a>
+                                </p>
+                            )}
                         </motion.div>
                     )}
                 </AnimatePresence>
