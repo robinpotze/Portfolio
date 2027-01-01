@@ -52,6 +52,7 @@ export default function Home() {
 
     return (
         <div
+            className={styles.overlay}
             style={{
                 opacity: showContent ? 1 : 0,
                 transition: 'opacity 0.6s ease-out',
