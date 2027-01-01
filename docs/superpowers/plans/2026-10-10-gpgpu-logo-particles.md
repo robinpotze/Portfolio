@@ -1719,7 +1719,7 @@ Make these edits. Table cells can be edited with any spacing, because Step 3 rea
 3. **Add a `LogoParticles` section** directly before the `---` that ends the `LaserPlane` section:
 
 ```markdown
----
+***
 
 #### `LogoParticles`
 
