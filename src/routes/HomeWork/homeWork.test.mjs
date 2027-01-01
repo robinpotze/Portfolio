@@ -39,3 +39,21 @@ test('snap only inside the carousel, to the nearest card', () => {
     assert.equal(snapTarget(2400, bounds), 2500);
     assert.equal(snapTarget(1900, bounds), 1500);
 });
+
+test('snap after a swipe: a short swipe moves one card in its direction', () => {
+    assert.equal(snapTarget(1800, bounds, 1500), 2500);
+    assert.equal(snapTarget(2200, bounds, 2500), 1500);
+    // Second swipe starting between two cards.
+    assert.equal(snapTarget(2400, bounds, 2100), 2500);
+});
+
+test('snap after a swipe: tiny moves and slight overshoots stay on the nearest card', () => {
+    assert.equal(snapTarget(1550, bounds, 1500), 1500);
+    assert.equal(snapTarget(2450, bounds, 2500), 2500);
+    assert.equal(snapTarget(2520, bounds, 1500), 2500);
+    assert.equal(snapTarget(6500, bounds, 5500), 6500);
+});
+
+test('snap after a swipe from Home: lands on the nearest card, not the next', () => {
+    assert.equal(snapTarget(1700, bounds, 1000), 1500);
+});

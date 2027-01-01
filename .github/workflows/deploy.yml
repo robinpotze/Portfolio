@@ -40,6 +40,9 @@ jobs:
             - name: Format check
               run: npm run fmt:check
 
+            - name: Test
+              run: npm test
+
             - name: Build
               run: npm run build
 

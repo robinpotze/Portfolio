@@ -121,15 +121,40 @@ export default function HomeWorkLayout() {
         onScroll({ scroll: lenis.scroll, velocity: 0 });
         window.addEventListener('resize', onResize);
 
+        // Touch scrolls natively: track the finger so the snap waits for release and knows where the swipe began.
+        let touching = false;
+        let swipeStart = null;
+        const onTouchStart = () => {
+            if (!touching) {
+                swipeStart = lenis.scroll;
+            }
+            touching = true;
+        };
+        const onTouchEnd = (event) => {
+            touching = event.touches.length > 0;
+        };
+        const onWheel = () => {
+            swipeStart = null;
+        };
+        scroller.addEventListener('touchstart', onTouchStart, { passive: true });
+        scroller.addEventListener('touchend', onTouchEnd, { passive: true });
+        scroller.addEventListener('touchcancel', onTouchEnd, { passive: true });
+        scroller.addEventListener('wheel', onWheel, { passive: true });
+
         let rafId = 0;
         let idleFrames = 0;
+        let lastScroll = lenis.scroll;
         const raf = (time) => {
             lenis.raf(time);
-            // Snap to the nearest card once the scroll settles, only inside the carousel.
-            if (!lenis.isScrolling && !seekingRef.current) {
+            // Snap to a card once the scroll settles, only inside the carousel. Settled = the position stopped changing:
+            // Lenis keeps isScrolling 'native' after a touch that ends without a further scroll event.
+            const moved = lenis.scroll !== lastScroll;
+            lastScroll = lenis.scroll;
+            if (!moved && !touching && lenis.isScrolling !== 'smooth' && !seekingRef.current) {
                 idleFrames++;
                 if (idleFrames === CAROUSEL_CONFIG.SNAP_IDLE_FRAMES) {
-                    const target = snapTarget(lenis.scroll, boundsRef.current);
+                    const target = snapTarget(lenis.scroll, boundsRef.current, swipeStart);
+                    swipeStart = null;
                     if (target !== null && Math.abs(lenis.scroll - target) > 1) {
                         lenis.scrollTo(target, { duration: CAROUSEL_CONFIG.SNAP_DURATION });
                     }
@@ -144,6 +169,10 @@ export default function HomeWorkLayout() {
         return () => {
             cancelAnimationFrame(rafId);
             window.removeEventListener('resize', onResize);
+            scroller.removeEventListener('touchstart', onTouchStart);
+            scroller.removeEventListener('touchend', onTouchEnd);
+            scroller.removeEventListener('touchcancel', onTouchEnd);
+            scroller.removeEventListener('wheel', onWheel);
             lenis.destroy();
             lenisRef.current = null;
         };
@@ -205,8 +234,9 @@ export default function HomeWorkLayout() {
                 />
             )}
             <div ref={scrollerRef} id="home-work-scroller" className={styles.scroller}>
-                <div ref={spacerRef} className={styles.spacer} />
+                {/* Before the spacer, so Home's sticky overlay starts at the top and stays pinned for the whole scroll */}
                 <Outlet context={{ showContent }} />
+                <div ref={spacerRef} className={styles.spacer} />
             </div>
             <ErrorBoundary>
                 <Suspense fallback={null}>

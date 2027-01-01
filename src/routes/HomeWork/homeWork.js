@@ -35,10 +35,22 @@ export function decideUrl(inCarousel, pathname, hasPushed) {
     return { path, replace: !inCarousel || hasPushed };
 }
 
-/** Nearest card position inside the carousel; null before it, so snapping never pulls the user out of the morph. */
-export function snapTarget(scroll, bounds) {
+// A swipe past this fraction of a card step moves on to the next card.
+const SWIPE_THRESHOLD = 0.1;
+
+/**
+ * Card position to settle on; null before the carousel, so snapping never pulls the user out of the morph.
+ * Nearest card by default. After a swipe inside the carousel (swipeStart: scroll where it began), the next card in the
+ * swipe's direction, because a thumb swipe rarely covers half a viewport.
+ */
+export function snapTarget(scroll, bounds, swipeStart = null) {
     if (scroll < bounds.carouselStart) {
         return null;
     }
-    return bounds.carouselStart + Math.round((scroll - bounds.carouselStart) / bounds.card) * bounds.card;
+    const position = (scroll - bounds.carouselStart) / bounds.card;
+    let index = Math.round(position);
+    if (swipeStart !== null && swipeStart >= bounds.carouselStart - 1 && scroll !== swipeStart) {
+        index = scroll > swipeStart ? Math.ceil(position - SWIPE_THRESHOLD) : Math.floor(position + SWIPE_THRESHOLD);
+    }
+    return bounds.carouselStart + index * bounds.card;
 }
