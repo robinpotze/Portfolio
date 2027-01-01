@@ -156,6 +156,7 @@ export default function Cjib() {
                 title="BESLAGPORTAAL"
                 subtitle="004:::UX_DESIGN"
                 description="An application for CJIB employees to look up cases and manage seized items. I did the design; it was still in development when I left, and the screens below are not final."
+                note="SCREENS USE PLACEHOLDER DATA"
             />
 
             <StatementBlock label="PROBLEM">

@@ -1,11 +1,14 @@
 import ErrorBoundary from '@components/ErrorBoundary';
 import MorseBar from '@components/ui/MorseBar';
+import PageTitle from '@components/ui/PageTitle/PageTitle';
 import { EASING, REVEAL } from '@config/animation.config';
+import { LINKEDIN, SITE } from '@config/site.config';
 import { usePageTransition } from '@hooks/usePageTransition';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import styles from './About.module.css';
 import { ABOUT_INTRO, ABOUT_SECTIONS } from './about.data';
+import CvDownload from './components/CvDownload';
 import Ticket from './components/Ticket';
 
 // Figma ticket widths in px; used as fr weights so the grid matches the design at 1328px and scales below
@@ -25,6 +28,7 @@ export default function About() {
     return (
         <ErrorBoundary>
             <main className={styles.page}>
+                <PageTitle name="About" />
                 <header className={styles.identity}>
                     <div className={styles.masthead}>
                         <div className={styles.mark}>
@@ -84,9 +88,18 @@ export default function About() {
                             EOR — 04 SECT
                         </p>
                     </div>
-                    <button type="button" className={styles.contactLink} onClick={() => navigateWithTransition('/contact', 'Contact')}>
-                        [Get in touch] ↗
-                    </button>
+                    <div className={styles.contact}>
+                        <CvDownload className={styles.contactLink} />
+                        <a className={styles.contactLink} href={`mailto:${SITE.EMAIL}`}>
+                            {SITE.EMAIL}
+                        </a>
+                        <a className={styles.contactLink} href={LINKEDIN.link} target="_blank" rel="noopener noreferrer">
+                            LinkedIn
+                        </a>
+                        <button type="button" className={styles.contactLink} onClick={() => navigateWithTransition('/contact', 'Contact')}>
+                            [Get in touch] ↗
+                        </button>
+                    </div>
                 </footer>
             </main>
         </ErrorBoundary>

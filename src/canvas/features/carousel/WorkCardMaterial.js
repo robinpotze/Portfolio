@@ -19,6 +19,7 @@ const WorkCardMaterial = shaderMaterial(
         uCells: new THREE.Vector2(...CAROUSEL_CONFIG.DISSOLVE.CELLS),
         uEdge: CAROUSEL_CONFIG.DISSOLVE.EDGE,
         uEdgeColor: new THREE.Color(),
+        uBannerLuma: 0,
     },
     vertShader,
     fragShader
