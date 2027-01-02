@@ -103,8 +103,14 @@ export default function HomeWorkLayout() {
         const onResize = () => {
             const previous = viewHeight;
             viewHeight = window.innerHeight;
+            // measure() can emit a scroll event with the old position against the new bounds, which would read as leaving
+            // Work and seek to Home. Hold the URL until the position is scaled.
+            const wasSeeking = seekingRef.current;
+            const target = (lenis.scroll * viewHeight) / previous;
+            seekingRef.current = true;
             measure();
-            lenis.scrollTo((lenis.scroll * viewHeight) / previous, { immediate: true, force: true });
+            lenis.scrollTo(target, { immediate: true, force: true });
+            seekingRef.current = wasSeeking;
             onScroll({ scroll: lenis.scroll, velocity: 0 });
         };
 
