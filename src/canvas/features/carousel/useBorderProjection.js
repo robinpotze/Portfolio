@@ -1,6 +1,5 @@
 import { useCallback, useRef } from 'react';
 import * as THREE from 'three';
-import { CARD_HEIGHT, CARD_WIDTH } from './cardGeometry';
 import { calculateCardPosition, calculateCardScale } from './carousel';
 import { CAROUSEL_CONFIG } from './carousel.config';
 
@@ -10,7 +9,13 @@ const _cardWorld = new THREE.Vector3();
 const _cornerA = new THREE.Vector3();
 const _cornerB = new THREE.Vector3();
 
-export default function useBorderProjection(containerRef, cameraRef, rigRef, { rawX, rawY, rawW, rawH, springX, springY, springW, springH }) {
+export default function useBorderProjection(
+    containerRef,
+    cameraRef,
+    rigRef,
+    layoutRef,
+    { rawX, rawY, rawW, rawH, springX, springY, springW, springH }
+) {
     const initializedRef = useRef(false);
     const frameCountRef = useRef(0);
 
@@ -22,7 +27,8 @@ export default function useBorderProjection(containerRef, cameraRef, rigRef, { r
             const container = containerRef.current;
             const camera = cameraRef.current;
             const rig = rigRef.current;
-            if (!container || !camera || !rig) {
+            const layout = layoutRef.current;
+            if (!container || !camera || !rig || !layout) {
                 return;
             }
 
@@ -41,10 +47,10 @@ export default function useBorderProjection(containerRef, cameraRef, rigRef, { r
             const localPos = calculateCardPosition(bestIndex);
             const angle = bestIndex * CAROUSEL_CONFIG.ANGLE_STEP;
             const cardScale = calculateCardScale(centeredness);
-            const halfW = CARD_WIDTH * 0.5 * cardScale;
-            const halfH = CARD_HEIGHT * 0.5 * cardScale;
+            const halfW = layout.worldWidth * 0.5 * cardScale;
+            const halfH = layout.worldHeight * 0.5 * cardScale;
 
-            // Project card center — localToWorld already includes parent SCALE_FACTOR
+            // Project card center — localToWorld already includes the parent's scale
             _cardLocal.set(localPos[0], localPos[1], localPos[2]);
             rig.localToWorld(_cardWorld.copy(_cardLocal));
 
@@ -95,7 +101,7 @@ export default function useBorderProjection(containerRef, cameraRef, rigRef, { r
                 rawH.set(targetH);
             }
         },
-        [containerRef, cameraRef, rigRef, rawX, rawY, rawW, rawH, springX, springY, springW, springH]
+        [containerRef, cameraRef, rigRef, layoutRef, rawX, rawY, rawW, rawH, springX, springY, springW, springH]
     );
 
     return onCenterednessChange;

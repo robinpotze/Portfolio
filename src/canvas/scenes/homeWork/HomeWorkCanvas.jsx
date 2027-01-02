@@ -1,6 +1,6 @@
 import { useWorkItems } from '@app/WorkContext';
 import CanvasRoot from '@canvas/core/CanvasRoot';
-import { CAROUSEL_CONFIG, useBorderProjection } from '@canvas/features/carousel';
+import { useBorderProjection } from '@canvas/features/carousel';
 import HomeScene, { CAMERA_FOV, CAMERA_Z } from '@canvas/scenes/home/HomeScene';
 import WorkScene from '@canvas/scenes/work/WorkScene';
 import NineSliceBorder from '@components/ui/NineSliceBorder';
@@ -9,7 +9,7 @@ import { usePageTransition } from '@hooks/usePageTransition';
 import { PerspectiveCamera } from '@react-three/drei';
 import { prefetchEntryPages } from '@routes/Entry/pages/autogen';
 import { useMotionValue, useSpring } from 'motion/react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import styles from './HomeWorkCanvas.module.css';
 import PostFX from './PostFX';
@@ -37,7 +37,8 @@ export default function HomeWorkCanvas({ segmentsRef, startAnimations }) {
         simRandom: null,
         localToStream: new THREE.Matrix4(),
     });
-    const [isMobile] = useState(() => window.innerWidth <= CAROUSEL_CONFIG.MOBILE.BREAKPOINT);
+    // Written by WorkScene: the card's size for the current screen.
+    const layoutRef = useRef(null);
 
     // Border frame around the centred card.
     const rawX = useMotionValue(0);
@@ -49,7 +50,7 @@ export default function HomeWorkCanvas({ segmentsRef, startAnimations }) {
     const w = useSpring(rawW, SPRING_CONFIG.BORDER_ANIMATION);
     const h = useSpring(rawH, SPRING_CONFIG.BORDER_ANIMATION);
     const springs = useMemo(() => ({ rawX, rawY, rawW, rawH, springX: x, springY: y, springW: w, springH: h }), [rawX, rawY, rawW, rawH, x, y, w, h]);
-    const onCenterednessChange = useBorderProjection(containerRef, cameraRef, rigRef, springs);
+    const onCenterednessChange = useBorderProjection(containerRef, cameraRef, rigRef, layoutRef, springs);
 
     // Prefetch entry page bundles so a card click opens instantly.
     useEffect(() => {
@@ -86,7 +87,7 @@ export default function HomeWorkCanvas({ segmentsRef, startAnimations }) {
                     onCardNavigate={onCardNavigate}
                     onCenterednessChange={onCenterednessChange}
                     rigRef={rigRef}
-                    isMobile={isMobile}
+                    layoutRef={layoutRef}
                 />
                 {startAnimations && <PostFX segmentsRef={segmentsRef} />}
             </CanvasRoot>

@@ -6,6 +6,13 @@ export const Data = {
     synopsis: 'Motion design, test automation and UX at the Centraal Justitieel Incassobureau.',
     description:
         'Through Sopra Steria, I was seconded to CJIB as a test automation engineer and moved to UX design after four months. I worked for three development teams: motion design for internal presentations, the documentation site for PBS, and the design of Beslagportaal, an application for managing seized goods.',
+    // The record card on /work. state: live (running), done (delivered) or draft (never released).
+    card: {
+        field: 'UX / MOTION / TEST AUTOMATION',
+        hook: "Motion, docs and interfaces for the state's collection agency.",
+        status: 'DOCS IN USE',
+        state: 'done',
+    },
     intro: {
         kicker: 'CJIB / 2023–2025',
         heading: "Design and testing for CJIB's internal systems.",

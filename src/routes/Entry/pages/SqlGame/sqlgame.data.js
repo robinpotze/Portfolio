@@ -6,6 +6,13 @@ export const Data = {
     synopsis: 'An SQL training game on a real database, for Sopra Steria trainees.',
     description:
         "An SQL training game for Sopra Steria's internal trainees, in use with a pilot group. I design and develop it with my colleague Iris, who wrote the quests and learning material. Players run real queries against their own tables to complete quests.",
+    // The record card on /work. state: live (running), done (delivered) or draft (never released).
+    card: {
+        field: 'UX / GAME DESIGN / FRONT END',
+        hook: 'Write SQL. Slay the monster. The database is real.',
+        status: 'IN PILOT',
+        state: 'live',
+    },
     intro: {
         kicker: 'SOPRA STERIA / 2023–NOW',
         heading: 'A game for learning SQL on a real database.',

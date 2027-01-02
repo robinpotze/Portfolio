@@ -8,7 +8,7 @@ export default function Work() {
     return (
         <>
             <PageTitle name="Work" />
-            {isTouchDevice && <p className={styles.touchHint}>Swipe to browse</p>}
+            {isTouchDevice && <p className={styles.touchHint}>Swipe up for the next record</p>}
         </>
     );
 }

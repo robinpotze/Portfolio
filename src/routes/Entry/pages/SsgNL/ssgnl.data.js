@@ -7,6 +7,13 @@ export const Data = {
     synopsis: 'Brand identity, board games and chatbot design at Sopra Steria.',
     description:
         'Game, graphic and motion design at Sopra Steria Nederland since 2025: the identity for the AUTO|Q test automation chapter, two educational board games for events and customer meetings, and the interface of an internal HR chatbot.',
+    // The record card on /work. state: live (running), done (delivered) or draft (never released).
+    card: {
+        field: 'GAME / BRAND / MOTION',
+        hook: 'Two board games, one identity and a chatbot.',
+        status: 'RUNNING',
+        state: 'live',
+    },
     intro: {
         kicker: 'SOPRA STERIA / 2025–NOW',
         heading: 'Brand, board game and interface design at Sopra Steria.',

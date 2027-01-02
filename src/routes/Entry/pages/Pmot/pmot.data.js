@@ -6,6 +6,13 @@ export const Data = {
     synopsis: 'Webstore and learning platform design for STEAM education materials.',
     description:
         'My graduation project at Hanze: a redesign of the PMOT webstore for STEAM learning materials, and a new learning platform where teachers share lessons linked to products. I worked alone for about six months, from research to a user-tested Axure prototype.',
+    // The record card on /work. state: live (running), done (delivered) or draft (never released).
+    card: {
+        field: 'UX / RESEARCH / PROTOTYPE',
+        hook: 'A webstore rebuilt around the teachers who use it.',
+        status: 'NOT RELEASED',
+        state: 'draft',
+    },
     intro: {
         kicker: 'PMOT / 2021–2022',
         heading: 'A webstore and learning platform for STEAM materials.',

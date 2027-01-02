@@ -8,3 +8,10 @@
 .border {
     opacity: var(--work-in, 0);
 }
+
+/* Short screens: the corner marks would run into the menu bar */
+@media (max-height: 36em) {
+    .border {
+        display: none;
+    }
+}
