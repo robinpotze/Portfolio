@@ -11,21 +11,30 @@
     --c-ok_100: #69d52a;
     --c-warn_100: #d5b32a;
     --c-error_100: #d40322;
+    /* Small text on dark: the brand red is too dark to read there (3.6:1) */
+    --c-error_text: #ff6b7d;
+    --c-line: rgba(42, 208, 213, 0.45);
     --c-blue: #3d06eb;
     --c_0: rgba(0, 0, 0, 0);
 
+    /* Display: page and project titles */
+    --f-display: 700 clamp(3rem, 7.5vw, 6.75rem) / 1.05 'Chakra Petch', 'Kode Mono', sans-serif;
     --f-title: clamp(2rem, 5vw, 4rem) 'Kode Mono', monospace;
     --f-hdr_1: clamp(1.75rem, 4vw, 3rem) 'Lora', serif;
     --f-hdr_2: clamp(1.375rem, 3vw, 2.25rem) 'Lora', serif;
     --f-hdr_3: clamp(1.125rem, 2vw, 1.5rem) 'Lora', serif;
-    --f-paragraph: 1rem 'Alata', sans-serif;
+    --f-lede: clamp(1.25rem, 1.8vw, 1.5rem) / 1.45 'Lora', serif;
+    --f-paragraph: clamp(1.0625rem, 1.25vw, 1.125rem) / 1.6 'Alata', sans-serif;
+    /* 13px is the smallest size for anything meant to be read */
+    --f-label: 500 clamp(0.8125rem, 1vw, 0.875rem) / 1.4 'Kode Mono', monospace;
+    --f-bar: clamp(1rem, 1.4vw, 1.25rem) / 1.3 'Kode Mono', monospace;
     --f-func: 1rem 'Kode Mono', monospace;
-    --f-func-small: 0.75rem 'Kode Mono', monospace;
-    --f-func-tiny: 0.5rem 'Kode Mono', monospace;
+    --f-func-small: 0.8125rem 'Kode Mono', monospace;
+    --f-func-tiny: 0.8125rem 'Kode Mono', monospace;
     --f-deco: clamp(1.25rem, 2.5vw, 2rem) 'Kode Mono', monospace;
     --f-deco-small: 1rem 'Kode Mono', monospace;
-    --f-deco-tiny: 0.75rem 'Kode Mono', monospace;
-    --f-deco-micro: 0.5rem 'Kode Mono', monospace;
+    --f-deco-tiny: 0.8125rem 'Kode Mono', monospace;
+    --f-deco-micro: 0.6875rem 'Kode Mono', monospace;
 
     --s-xxs: 0.25rem;
     --s-xs: 0.5rem;
@@ -37,6 +46,13 @@
     /* Horizontal page padding for content sections */
     --gutter: var(--s-xl);
     --content-max-width: 60%;
+
+    /* Register pages (About, project pages): one left edge, readable measure */
+    --page-max: 83rem;
+    --page-pad: 3.5rem;
+    --measure: 42rem;
+    /* Fixed bar on tablet and phone */
+    --bar-h: 4rem;
 
     /* Tracking: wide for small caps labels, tight-ish for headings */
     --ls-wide: 0.2em;
@@ -86,18 +102,14 @@ ol {
 
 h1 {
     font: var(--f-hdr_1);
-    text-transform: uppercase;
-    text-shadow: 0 0 20px var(--c-lght_40);
 }
 
 h2 {
     font: var(--f-hdr_2);
-    text-transform: uppercase;
 }
 
 h3 {
     font: var(--f-hdr_3);
-    text-transform: uppercase;
 }
 
 .functional {
@@ -125,9 +137,8 @@ h3 {
 }
 
 .section-label {
-    font: var(--f-paragraph);
+    font: var(--f-label);
     color: var(--c-brnd_100);
-    letter-spacing: var(--ls-wide);
     text-transform: uppercase;
 }
 
@@ -148,6 +159,7 @@ h3 {
         --s-l: 2rem;
         --s-xl: 3rem;
         --content-max-width: 75%;
+        --page-pad: 2.5rem;
     }
 }
 
@@ -158,6 +170,7 @@ h3 {
         --s-xl: 2rem;
         --gutter: var(--s-m);
         --content-max-width: 90%;
+        --page-pad: 1.5rem;
     }
 }
 

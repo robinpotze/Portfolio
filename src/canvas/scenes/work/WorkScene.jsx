@@ -6,15 +6,15 @@ import {
     calculateCardPresence,
     calculateCardPosition,
     calculateCardScale,
+    getCardLayout,
     getCarouselFov,
     WorkCard,
 } from '@canvas/features/carousel';
-import { CARD_HEIGHT, CARD_WIDTH } from '@canvas/features/carousel/cardGeometry';
 import useNoiseTexture from '@canvas/core/textures/useNoiseTexture';
 import { StreamFibers } from '@canvas/features/streamFibers';
 import { STREAM } from '@config/animation.config';
 import { useFrame, useThree } from '@react-three/fiber';
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { easeCurve } from '@utils/easingFunctions';
 
@@ -22,7 +22,7 @@ const { degToRad } = THREE.MathUtils;
 // The trunk spans a bit more than the visible height, so its ends stay off-screen.
 const TRUNK_OVERSCAN = 1.3;
 
-export default function WorkScene({ items = [], segmentsRef, streamRef, onCardNavigate, onCenterednessChange, rigRef: externalRigRef, isMobile }) {
+export default function WorkScene({ items = [], segmentsRef, streamRef, onCardNavigate, onCenterednessChange, rigRef: externalRigRef, layoutRef }) {
     const rigRef = useRef();
     const centerednessRef = useRef([]);
     const presenceRef = useRef([]);
@@ -32,7 +32,13 @@ export default function WorkScene({ items = [], segmentsRef, streamRef, onCardNa
     const camera = useThree((state) => state.camera);
     const { quality } = useQuality();
 
-    const scale = isMobile ? CAROUSEL_CONFIG.MOBILE.SCALE_FACTOR : CAROUSEL_CONFIG.SCALE_FACTOR;
+    // The card's size on screen decides the rig's scale; follows window resizes and rotation.
+    const { width, height } = useThree((state) => state.size);
+    const layout = useMemo(() => getCardLayout({ width, height, fov: getCarouselFov() }), [width, height]);
+    const { scale } = layout;
+    useLayoutEffect(() => {
+        layoutRef.current = layout;
+    }, [layout, layoutRef]);
     // One shared noise texture for every card (same inputs, so one CPU build instead of one per card).
     const noiseTexture = useNoiseTexture({ size: quality === 'low' ? 64 : 256, scale: 10, octaves: quality === 'low' ? 2 : 3, persistence: 0.5 });
 
@@ -109,8 +115,8 @@ export default function WorkScene({ items = [], segmentsRef, streamRef, onCardNa
             const angle = index * CAROUSEL_CONFIG.ANGLE_STEP;
             const cardScale = calculateCardScale(centerednessRef.current[index]);
             card.center.set(x, y, z);
-            card.right.set(Math.cos(angle), 0, -Math.sin(angle)).multiplyScalar((CARD_WIDTH / 2) * cardScale);
-            card.up.set(0, (CARD_HEIGHT / 2) * cardScale, 0);
+            card.right.set(Math.cos(angle), 0, -Math.sin(angle)).multiplyScalar((layout.worldWidth / 2) * cardScale);
+            card.up.set(0, (layout.worldHeight / 2) * cardScale, 0);
             card.grow = branchGrow(presenceRef.current[index]);
         });
         // Flow: one shared phase for the sim and the fibres. velocity is viewport heights per frame.
@@ -138,7 +144,10 @@ export default function WorkScene({ items = [], segmentsRef, streamRef, onCardNa
                         <WorkCard
                             key={item.key}
                             item={item}
+                            layout={layout}
                             index={i}
+                            count={items.length}
+                            segmentsRef={segmentsRef}
                             visible={Math.abs(i - visibleCenter) <= 1}
                             presenceRef={presenceRef}
                             onNavigate={onCardNavigate}

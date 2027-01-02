@@ -1,62 +1,44 @@
 .wrapper {
-    width: 80%;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
-    min-height: 60vh;
+    gap: 3rem;
 }
 
 .reverse {
-    flex-direction: row-reverse;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 }
 
-.media {
-    flex: 13;
-    height: 60vh;
-    overflow: hidden;
-}
-
-.media img {
-    object-fit: contain;
-    width: 100%;
-    height: 100%;
+.reverse .media {
+    order: 1;
 }
 
 .body {
-    flex: 7;
     display: flex;
     flex-direction: column;
-    gap: var(--s-s);
-    padding: var(--gutter);
+    gap: 0.5rem;
+    max-width: var(--measure);
 }
 
 .body h3 {
-    font: var(--f-hdr_3);
-    letter-spacing: 0.06em;
-    color: var(--c-lght_100);
+    margin-bottom: 0.5rem;
+    font: var(--f-hdr_2);
+    line-height: 1.28;
+    text-wrap: balance;
 }
 
-.body p {
+.body h3 ~ p {
     font: var(--f-paragraph);
-    color: var(--c-lght_60);
 }
 
-@media (max-width: 48em) {
-    .wrapper {
-        flex-direction: column;
-        min-height: auto;
-    }
-
+@media (max-width: 64em) {
+    .wrapper,
     .reverse {
-        flex-direction: column;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
     }
 
-    .media {
-        flex: none;
-        width: 100%;
-        height: 40vh;
-    }
-
-    .body {
-        flex: none;
+    .reverse .media {
+        order: 0;
     }
 }

@@ -37,7 +37,7 @@
     composes: title;
     grid-area: statustitle;
     font: var(--f-hdr_3);
-    color: var(--c-error_100);
+    color: var(--c-error_text);
 }
 
 /* ----------------------------------------------------------------
@@ -122,7 +122,7 @@
     flex-direction: column;
     gap: var(--s-xxs);
     font: var(--f-deco-micro);
-    color: var(--c-brnd_-100);
+    color: var(--c-error_text);
 }
 
 .statusGrid {
@@ -130,7 +130,7 @@
     flex-direction: column;
     gap: 2px;
     font: var(--f-deco-micro);
-    color: var(--c-brnd_-100);
+    color: var(--c-error_text);
 }
 
 .logRow {
@@ -159,13 +159,14 @@
     padding: var(--s-m);
     width: 100%;
     background-color: var(--c-drk_100);
-    color: var(--c-brnd_-100);
+    color: var(--c-lght_100);
     border: none;
     transition: box-shadow var(--t-fast) ease;
 }
 
 .panelInput::placeholder {
-    color: var(--c-lght_40);
+    color: #a3abae;
+    opacity: 1;
 }
 
 .panelInput:focus {
@@ -216,11 +217,15 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-xs);
-    color: var(--c-lght_60);
+    align-items: center;
+    color: var(--c-lght_100);
     letter-spacing: 0.06em;
 }
 
 .direct a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     color: var(--c-brnd_100);
     text-decoration: none;
 }
@@ -302,13 +307,20 @@
    Responsive
    ---------------------------------------------------------------- */
 
+/* The bar covers the top of the page */
+@media (max-width: 64em) {
+    .page {
+        padding-top: calc(var(--bar-h) + 1.5rem);
+    }
+}
+
 @media (max-width: 48em) {
     .page {
         display: flex;
         flex-direction: column;
-        height: 100vh;
-        height: 100dvh;
-        padding: 5rem var(--s-m) var(--s-m);
+        height: auto;
+        min-height: 100dvh;
+        padding: calc(var(--bar-h) + 1.5rem) var(--s-m) var(--s-m);
         gap: var(--s-m);
         width: 100%;
     }
@@ -335,7 +347,9 @@
         overflow-y: auto;
     }
 
-    .errorlog {
+    /* Decorative read-outs: too wide for a phone at a readable size */
+    .errorlog,
+    .statusGrid {
         display: none;
     }
 
@@ -356,6 +370,6 @@
 
 @media (max-width: 23.4375em) {
     .page {
-        padding: var(--s-m) var(--s-s);
+        padding: calc(var(--bar-h) + 1rem) var(--s-s) var(--s-m);
     }
 }

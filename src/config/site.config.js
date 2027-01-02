@@ -9,6 +9,13 @@ export const SITE = {
     URL: 'https://robinpotze.com',
 };
 
+export const NAV_ITEMS = [
+    { label: 'Home', link: '/' },
+    { label: 'Work', link: '/work' },
+    { label: 'About', link: '/about' },
+    { label: 'Contact', link: '/contact' },
+];
+
 export const SOCIALS = [
     { label: 'Artstation', link: 'https://artstation.com/living_ipod' },
     { label: 'GitHub', link: 'https://github.com/robinpotze' },

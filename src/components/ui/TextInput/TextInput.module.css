@@ -42,7 +42,8 @@
 }
 
 .input::placeholder {
-    color: var(--c-drk_40);
+    color: #555;
+    opacity: 1;
 }
 
 .input:focus {
@@ -135,5 +136,11 @@
     .corner,
     .marker {
         display: none;
+    }
+}
+
+@media (hover: none) {
+    .input {
+        min-height: 2.75rem;
     }
 }

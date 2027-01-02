@@ -83,9 +83,12 @@
 .viewWork {
     position: absolute;
     left: calc(50% + var(--s-m));
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
     white-space: nowrap;
-    padding: var(--s-xxs) var(--s-xs);
-    border: 1px solid var(--c-lght_40);
+    padding: 0 var(--s-s);
+    border: 1px solid var(--c-lght_100);
     color: var(--c-lght_100);
     text-decoration: none;
     letter-spacing: 0.1em;
@@ -156,8 +159,18 @@
 
 /* Tablet */
 @media (max-width: 64em) {
+    /* Starts below the fixed bar, which already shows the name */
     .section {
-        padding: var(--s-l) 0 0 var(--s-l);
+        padding: calc(var(--bar-h) + var(--s-m)) 0 0 var(--s-l);
+    }
+
+    .name,
+    .sideRotationWrapper {
+        display: none;
+    }
+
+    .quote {
+        white-space: nowrap;
     }
 }
 

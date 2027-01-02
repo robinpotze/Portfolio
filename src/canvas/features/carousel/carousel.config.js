@@ -2,8 +2,6 @@ export const CAROUSEL_CONFIG = {
     RADIUS: 4.5,
     ANGLE_STEP: 0.8,
     VERTICAL_STEP: -0.4,
-    SCALE_FACTOR: 1,
-
     LERP_SPEED: 0.12,
 
     LENIS: {
@@ -17,17 +15,22 @@ export const CAROUSEL_CONFIG = {
 
     SCALE_RANGE: 0.3,
 
-    CARD_GAP_FACTOR: 0.99,
-    CARD_ASPECT: 16 / 9,
+    // Card shape. Widths in rig units: landscape is slightly less than one polygon side of the carousel. Margins in pixels.
+    CARD: {
+        LANDSCAPE_ASPECT: 1.85,
+        LANDSCAPE_WIDTH: 3.47,
+        PORTRAIT_ASPECT: 0.62,
+        PORTRAIT_WIDTH: 2.2,
+        PORTRAIT_MAX: 540,
+        // Screens narrower than this width/height ratio get the portrait card.
+        PORTRAIT_BELOW: 0.85,
+        MARGIN: 20,
+        BAR_CLEARANCE: 84,
+    },
 
     CAMERA: {
         POSITION: [0, 0, 8],
         FOV: 50,
-    },
-
-    MOBILE: {
-        BREAKPOINT: 768,
-        SCALE_FACTOR: 0.7,
     },
 
     // Per-card sequence over its presence (0 at the frame edge → 1 near the centre): the branch grows from GROW_FROM and
@@ -42,9 +45,9 @@ export const CAROUSEL_CONFIG = {
         INSET: 0.85,
         BOW: 0.35,
     },
-    // Card dissolve: square cells across the card (dot-matrix look) and the width of the glowing edge band.
+    // Card dissolve: square cells (dot-matrix look) in pixels, and the width of the glowing edge band.
     DISSOLVE: {
-        CELLS: [48, 27],
+        CELL: 14,
         EDGE: 0.08,
     },
 

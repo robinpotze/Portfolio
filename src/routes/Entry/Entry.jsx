@@ -1,22 +1,27 @@
-import CrsIcon from '@/assets/icons/CRS.svg?react';
-import DashLine from '@components/ui/DashLine';
-import GradualBlur from '@components/ui/GradualBlur';
+import EvidenceRow from '@components/sections/EvidenceRow/EvidenceRow';
+import StatementBlock from '@components/sections/StatementBlock/StatementBlock';
+import PageFooter from '@components/navigation/PageFooter';
+import PageHeader from '@components/navigation/PageHeader';
+import MorseBar from '@components/ui/MorseBar';
 import PageTitle from '@components/ui/PageTitle/PageTitle';
-import ScrollReveal from '@components/ui/ScrollReveal';
-import CaseFooter from '@routes/Entry/components/CaseFooter/CaseFooter';
-import ProjectHero from '@routes/Entry/components/ProjectHero/ProjectHero';
-import NotFound from '@routes/NotFound/NotFound';
-import { EASING, REVEAL } from '@config/animation.config';
+import SectionBar from '@components/ui/SectionBar';
+import { useWorkItems } from '@app/WorkContext';
 import useLenisScroll from '@hooks/useLenisScroll';
-import { motion } from 'motion/react';
+import CaseFooter from '@routes/Entry/components/CaseFooter/CaseFooter';
+import ContextTicket from '@routes/Entry/components/ContextTicket/ContextTicket';
+import NotFound from '@routes/NotFound/NotFound';
 import { normalizeKey } from '@utils/stringUtils';
+import { toolName } from '@utils/workUtils';
 import { Suspense, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import styles from './Entry.module.css';
 import { pages } from './pages/autogen';
 
+const pad = (number) => String(number).padStart(2, '0');
+
 export default function Entry() {
     const lenisRef = useLenisScroll();
+    const items = useWorkItems();
 
     const { title } = useParams();
     const normalizedTitle = normalizeKey(title);
@@ -32,40 +37,66 @@ export default function Entry() {
         return <NotFound message="This project does not exist." />;
     }
 
+    const record = pad(items.findIndex((item) => item.key === normalizedTitle) + 1);
+
     return (
-        <div className={styles.page} key={normalizedTitle} id={data.title.replaceAll(/\s+/g, '-') + '-page'}>
+        <main className={styles.page} key={normalizedTitle}>
             <PageTitle name={data.title} />
-            <ProjectHero content={data} />
-            <section className={styles.section}>
-                <div className={styles.header}>
-                    <motion.div
-                        className={styles.synopsis}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.4 }}
-                        transition={{
-                            duration: REVEAL.MEDIUM_DURATION,
-                            ease: EASING.EMPHASIZED,
-                        }}
-                    >
-                        <h2>Synopsis</h2>
-                        <DashLine direction="Horizontal" />
-                        <div className={styles.synopsisSubtitle}>
-                            <CrsIcon aria-hidden="true" />
-                            <p className="deco-small">{data.synopsis}</p>
-                        </div>
-                    </motion.div>
-                    <ScrollReveal>{data.description}</ScrollReveal>
+            <PageHeader current="/work" label={`${record} / ${data.title}`} index={`Project ${record} of ${pad(items.length)}`} />
+
+            <div className={styles.identity}>
+                <div>
+                    <h1 className={styles.title}>{data.title}</h1>
+                    {data.subtitle && <p className={styles.subtitle}>{data.subtitle}</p>}
                 </div>
-                <div className={styles.content}>
-                    <Suspense>
-                        <PageComponent />
-                    </Suspense>
+                <div className={styles.synopsis}>
+                    <p className="section-label">{data.intro.kicker}</p>
+                    <p>{data.synopsis}</p>
                 </div>
-                <CaseFooter currentKey={normalizedTitle} />
+            </div>
+
+            <figure className={styles.cover}>
+                <figcaption className={styles.rail}>
+                    Project cover
+                    <span className={styles.record}>Record / {record}</span>
+                    <MorseBar className={styles.barcode} />
+                </figcaption>
+                <img src={data.banner} alt={`${data.title} cover`} width="1600" height="900" />
+            </figure>
+
+            <section className={styles.overview}>
+                <SectionBar title="Synopsis" label="Project overview" />
+                <StatementBlock>
+                    <h3>{data.intro.heading}</h3>
+                    <div className={styles.text}>
+                        <p>{data.intro.role}</p>
+                        <p>{data.description}</p>
+                        <p>
+                            <span className="section-label">Result</span>
+                            <br />
+                            {data.summary.result}
+                        </p>
+                    </div>
+                </StatementBlock>
+                <ContextTicket title={data.title} facts={data.context} />
+                <EvidenceRow
+                    items={[
+                        { label: 'Client', value: data.client },
+                        { label: 'Year', value: data.year },
+                        { label: 'Skills', value: data.skills.join(' · ') },
+                        { label: 'Software', value: data.software.map(toolName).join(' · ') },
+                    ]}
+                />
             </section>
 
-            <GradualBlur target="page" position="bottom" height="6rem" strength={2} divCount={5} curve="bezier" exponential={true} opacity={1} />
-        </div>
+            <div className={styles.content}>
+                <Suspense>
+                    <PageComponent />
+                </Suspense>
+            </div>
+
+            <CaseFooter currentKey={normalizedTitle} />
+            <PageFooter label={`${record} / ${data.title}`} />
+        </main>
     );
 }

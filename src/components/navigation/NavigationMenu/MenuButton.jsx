@@ -1,12 +1,20 @@
 import CrsIcon from '@/assets/icons/CRS.svg?react';
 import PlsIcon from '@/assets/icons/PLS.svg?react';
+import { SITE } from '@config/site.config';
+import useTransitionLink from '@hooks/useTransitionLink';
 import { EASING, REVEAL } from '@config/animation.config';
 import { motion } from 'motion/react';
 import styles from './NavigationMenu.module.css';
 
 export default function MenuButton({ open, label, toggle, glitchRefs, ref }) {
+    const linkTo = useTransitionLink();
+
     return (
         <header className={styles.header}>
+            <a className={styles.identity} {...linkTo('/', 'Home')}>
+                <span className={styles.emblem} aria-hidden="true" />
+                {SITE.NAME}
+            </a>
             <button ref={ref} className={styles.toggle} onClick={toggle} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
                 <motion.span
                     className={styles.icon}

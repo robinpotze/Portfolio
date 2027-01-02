@@ -1,0 +1,118 @@
+.artwork {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    --media-max: 44rem;
+}
+
+.rail,
+.caption {
+    font: var(--f-label);
+    text-transform: uppercase;
+}
+
+.rail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.125rem;
+    padding-left: 0.75rem;
+    border-top: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-lght_100);
+}
+
+.barcode {
+    opacity: 0.7;
+    scale: 0.6;
+    color: var(--c-lght_100);
+    transform-origin: right center;
+}
+
+.caption {
+    padding-bottom: 0.625rem;
+    color: var(--c-brnd_100);
+}
+
+.field {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #181818;
+    text-decoration: none;
+}
+
+/* Never larger than its own pixels, never cropped */
+.media {
+    display: block;
+    max-width: 100%;
+    max-height: var(--media-max);
+}
+
+video.media {
+    width: 100%;
+    object-fit: contain;
+}
+
+.field[data-strip] {
+    align-items: flex-start;
+    max-height: var(--media-max);
+}
+
+.field[data-strip] .media {
+    max-height: none;
+}
+
+.open {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--c-drk_100);
+    color: var(--c-lght_100);
+    font: var(--f-label);
+    opacity: 0;
+    transition: opacity var(--t-fast) ease;
+}
+
+.field:hover .open,
+.field:focus-visible .open,
+.field[data-strip] .open {
+    opacity: 1;
+}
+
+.field:focus-visible {
+    outline: 2px solid var(--c-brnd_100);
+    outline-offset: 3px;
+}
+
+/* No hover on touch: the hint sits under the picture, so it never covers it */
+@media (hover: none) {
+    .field:not([data-strip]) {
+        flex-direction: column;
+    }
+
+    .open {
+        opacity: 1;
+    }
+
+    .field:not([data-strip]) .open {
+        position: static;
+        justify-content: space-between;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: auto;
+    }
+}
+
+@media (max-width: 48em) {
+    .artwork {
+        --media-max: 34rem;
+    }
+}

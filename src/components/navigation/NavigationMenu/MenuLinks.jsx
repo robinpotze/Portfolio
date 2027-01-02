@@ -1,15 +1,15 @@
 import { EASING, REVEAL, STAGGER } from '@config/animation.config';
+import { NAV_ITEMS } from '@config/site.config';
 import { motion } from 'motion/react';
+import { useLocation } from 'react-router-dom';
 import styles from './NavigationMenu.module.css';
 
-const MENU_ITEMS = [
-    { label: 'Home', link: '/' },
-    { label: 'Work', link: '/work' },
-    { label: 'About', link: '/about' },
-    { label: 'Contact', link: '/contact' },
-];
+// Project pages belong to Work
+const isCurrent = (pathname, link) => (link === '/' ? pathname === '/' : pathname.startsWith(link));
 
 export default function MenuLinks({ open, navigateWithCurtain }) {
+    const { pathname } = useLocation();
+
     const onClick = (e, link, label) => {
         e.preventDefault();
         navigateWithCurtain(link, label);
@@ -18,7 +18,6 @@ export default function MenuLinks({ open, navigateWithCurtain }) {
     return (
         <motion.ul
             className={styles.panelList}
-            data-numbering={true}
             initial="closed"
             animate={open ? 'open' : 'closed'}
             variants={{
@@ -30,9 +29,9 @@ export default function MenuLinks({ open, navigateWithCurtain }) {
                 },
             }}
         >
-            {MENU_ITEMS.map((item, i) => (
-                <div className={styles.panelItemBg} key={item.link}>
-                    <motion.li
+            {NAV_ITEMS.map((item, i) => (
+                <li className={styles.panelRow} key={item.link}>
+                    <motion.div
                         variants={{
                             closed: { y: '140%', rotate: 5 },
                             open: {
@@ -45,11 +44,19 @@ export default function MenuLinks({ open, navigateWithCurtain }) {
                             },
                         }}
                     >
-                        <a className={styles.panelItem} data-index={i + 1} href={item.link} onClick={(e) => onClick(e, item.link, item.label)}>
+                        <a
+                            className={styles.panelItem}
+                            href={item.link}
+                            aria-current={isCurrent(pathname, item.link) ? 'page' : undefined}
+                            onClick={(e) => onClick(e, item.link, item.label)}
+                        >
+                            <span className={styles.panelNumber} aria-hidden="true">
+                                0{i + 1}
+                            </span>
                             {item.label}
                         </a>
-                    </motion.li>
-                </div>
+                    </motion.div>
+                </li>
             ))}
         </motion.ul>
     );

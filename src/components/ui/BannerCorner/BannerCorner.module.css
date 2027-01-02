@@ -64,7 +64,7 @@
 .contentBl,
 .contentBr {
     font: var(--f-deco-micro);
-    color: var(--c-brnd_-100);
+    color: var(--c-error_text);
 }
 
 /* ----------------------------------------------------------------

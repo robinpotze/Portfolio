@@ -1,9 +1,11 @@
 import ErrorBoundary from '@components/ErrorBoundary';
-import MorseBar from '@components/ui/MorseBar';
+import PageFooter from '@components/navigation/PageFooter';
+import PageHeader from '@components/navigation/PageHeader';
 import PageTitle from '@components/ui/PageTitle/PageTitle';
+import RegisterLink, { RegisterLinks } from '@components/ui/RegisterLink';
+import SectionBar from '@components/ui/SectionBar';
 import { EASING, REVEAL } from '@config/animation.config';
 import { LINKEDIN, SITE } from '@config/site.config';
-import { usePageTransition } from '@hooks/usePageTransition';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import styles from './About.module.css';
@@ -23,38 +25,28 @@ const columns = (open) => ABOUT_SECTIONS.map(({ key }) => `${TICKET_WIDTH[ticket
 
 export default function About() {
     const [open, setOpen] = useState(null);
-    const { navigateWithTransition } = usePageTransition();
 
     return (
         <ErrorBoundary>
             <main className={styles.page}>
                 <PageTitle name="About" />
-                <header className={styles.identity}>
-                    <div className={styles.masthead}>
-                        <div className={styles.mark}>
-                            <span className={styles.emblem} />
-                            <p className={styles.brand}>PERSONAL REGISTER / ABOUT ME</p>
-                        </div>
-                        <p>I — 04 SECT</p>
+                <PageHeader current="/about" label="03 / About" index="Personal register" />
+
+                <div className={styles.identity}>
+                    <div>
+                        <h1 className={styles.title}>About me.</h1>
+                        <p className={styles.name}>{ABOUT_INTRO.name}</p>
                     </div>
-                    <div className={styles.intro}>
-                        <div className={styles.titleBlock}>
-                            <h1 className={styles.title}>About me.</h1>
-                            <p className={styles.name}>{ABOUT_INTRO.name}</p>
-                        </div>
-                        <div className={styles.bio}>
-                            <p className={styles.brand}>{ABOUT_INTRO.role}</p>
-                            <p>{ABOUT_INTRO.bio}</p>
-                        </div>
+                    <div className={styles.bio}>
+                        <p className="section-label">{ABOUT_INTRO.role}</p>
+                        <p>{ABOUT_INTRO.bio}</p>
                     </div>
-                    <div className={styles.key}>
-                        <p>RÉSUMÉ / SECTION REGISTER</p>
-                        <p className={styles.brand}>+ SELECT A TICKET TO EXPLORE</p>
-                    </div>
-                </header>
+                </div>
+
+                <SectionBar title="Résumé" label="04 / Select a record" />
 
                 <section className={styles.register} aria-label="Résumé sections">
-                    <div className={styles.edgeCol}>
+                    <div className={styles.edgeCol} aria-hidden="true">
                         <p className={`${styles.sideEntry} tr90`}>RECORD</p>
                         <span className={styles.lines} />
                     </div>
@@ -74,33 +66,22 @@ export default function About() {
                             />
                         ))}
                     </motion.div>
-                    <div className={styles.edgeCol}>
+                    <div className={styles.edgeCol} aria-hidden="true">
                         <span className={styles.lines} />
                     </div>
                 </section>
 
-                <footer className={styles.pageFooter}>
-                    <div className={styles.signature}>
-                        <MorseBar />
-                        <p className="functional-tiny">
-                            ABOUT / PERSONAL ARCH
-                            <br />
-                            EOR — 04 SECT
-                        </p>
-                    </div>
-                    <div className={styles.contact}>
-                        <CvDownload className={styles.contactLink} />
-                        <a className={styles.contactLink} href={`mailto:${SITE.EMAIL}`}>
-                            {SITE.EMAIL}
-                        </a>
-                        <a className={styles.contactLink} href={LINKEDIN.link} target="_blank" rel="noopener noreferrer">
-                            LinkedIn
-                        </a>
-                        <button type="button" className={styles.contactLink} onClick={() => navigateWithTransition('/contact', 'Contact')}>
-                            [Get in touch] ↗
-                        </button>
-                    </div>
-                </footer>
+                <RegisterLinks label="CV and contact">
+                    <CvDownload />
+                    <RegisterLink secondary href={`mailto:${SITE.EMAIL}`}>
+                        {SITE.EMAIL}
+                    </RegisterLink>
+                    <RegisterLink secondary href={LINKEDIN.link} target="_blank" rel="noopener noreferrer">
+                        LinkedIn
+                    </RegisterLink>
+                </RegisterLinks>
+
+                <PageFooter label="03 / About" />
             </main>
         </ErrorBoundary>
     );

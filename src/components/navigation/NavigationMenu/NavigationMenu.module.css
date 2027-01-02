@@ -148,80 +148,70 @@
     width: 100%;
 }
 
+/* Only in the tablet and phone bar */
+.identity {
+    display: none;
+}
+
 .panel {
     position: absolute;
     top: 0;
-    right: 0;
-    width: var(--panel-width);
-    height: calc(100% - 11em);
-    background: linear-gradient(var(--c-drk_100) 80%, var(--c-drk_40));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    left: 0;
     display: flex;
     flex-direction: column;
-    padding: 6em 2em;
+    width: var(--panel-width);
+    height: 100%;
+    padding: 7rem 2rem 2rem;
+    box-sizing: border-box;
     overflow-y: auto;
+    background: var(--c-drk_100);
     z-index: 10;
-}
-
-[data-position='left'] .panel {
-    right: auto;
-    left: 0;
 }
 
 .panelInner {
     flex: 1;
     display: flex;
     flex-direction: column;
+    gap: 2rem;
 }
 
 .panelList {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-s);
+}
+
+.panelRow {
+    overflow: hidden;
+    border-bottom: 1px solid #3a4144;
 }
 
 .panelItem {
-    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 4.75rem;
     color: var(--c-lght_100);
-    font: var(--f-func);
-    font-weight: 600;
-    font-size: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
-    line-height: 1;
-    letter-spacing: -0.035em;
-    text-transform: uppercase;
+    font:
+        700 2.5rem / 1.2 'Chakra Petch',
+        'Kode Mono',
+        sans-serif;
     text-decoration: none;
-    display: inline-block;
     transition: color var(--t-base);
 }
 
-.panelItem:hover {
+.panelItem:hover,
+.panelItem[aria-current] {
     color: var(--c-brnd_100);
 }
 
-.panelItemBg {
-    position: relative;
-    height: 100%;
-    overflow: hidden;
+.panelItem:focus-visible {
+    outline: 2px solid var(--c-brnd_100);
+    outline-offset: -4px;
 }
 
-.panelList[data-numbering] {
-    counter-reset: smItem;
-}
-
-.panelList[data-numbering] .panelItem::after {
-    counter-increment: smItem;
-    content: counter(smItem, decimal-leading-zero);
-    position: absolute;
-    font-size: 1rem;
-    font-weight: 400;
-    color: var(--c-brnd_100);
-    letter-spacing: 0;
-    pointer-events: none;
-    user-select: none;
+.panelNumber {
+    font: var(--f-label);
 }
 
 .socials {
@@ -233,7 +223,8 @@
 }
 
 .socials h3 {
-    font: var(--f-func);
+    font: var(--f-label);
+    text-transform: uppercase;
     color: var(--c-brnd_100);
 }
 
@@ -242,16 +233,18 @@
     margin: 0;
     padding: 0;
     display: flex;
-    gap: var(--s-s);
+    gap: 0 2rem;
     flex-wrap: wrap;
 }
 
 .socials a {
-    font: var(--f-func);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font: var(--f-paragraph);
+    text-decoration: none;
     color: var(--c-lght_100);
-    transition:
-        color var(--t-fast) ease,
-        opacity var(--t-fast) ease;
+    transition: color var(--t-fast) ease;
 }
 
 .socials a:hover {
@@ -263,107 +256,71 @@
     outline-offset: 0.25rem;
 }
 
-.socials ul:hover a {
-    opacity: 0.4;
-}
-
-.socials ul:hover a:hover,
-.socials ul:focus-within a:focus-visible {
-    opacity: 1;
-}
-
-.socials ul:focus-within a {
-    opacity: 0.4;
-}
-
-/* Tablet & below */
+/* Tablet and phone: full-width bar, full-page menu */
 @media (max-width: 64em) {
     .wrapper {
-        width: 50vw;
-    }
-
-    .panel,
-    .prelayers {
+        --panel-width: 100%;
         width: 100%;
-    }
-
-    .panelItem {
-        letter-spacing: -0.02em;
-    }
-}
-
-/* Mobile */
-@media (max-width: 48em) {
-    .wrapper {
-        width: 100vw;
-        height: 100vh;
         height: 100dvh;
     }
 
-    .header {
-        padding: 1.5em;
+    [data-position='left'] .header {
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        height: var(--bar-h);
+        padding: 0 var(--page-pad);
+        box-sizing: border-box;
+        border-bottom: 1px solid var(--c-lght_100);
+        background: var(--c-drk_100);
+    }
+
+    /* The 3D scene of Home and Work runs behind the bar */
+    :global(body:has(#home-work-scroller)) .wrapper:not([data-open]) .header {
+        border-color: transparent;
+        background: none;
+    }
+
+    .identity {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        color: var(--c-brnd_100);
+        font: var(--f-label);
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    /* Double square: outer border + inset ring 4px inside */
+    .emblem {
+        width: 1.5rem;
+        height: 1.5rem;
+        box-sizing: border-box;
+        border: 1px solid var(--c-brnd_100);
+        box-shadow:
+            inset 0 0 0 4px var(--c-drk_100),
+            inset 0 0 0 5px var(--c-brnd_100);
     }
 
     .toggle {
-        min-height: 44px;
-        min-width: 44px;
-        padding: var(--s-xs);
+        flex-direction: row-reverse;
+        gap: 0.75rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0;
+        font: var(--f-label);
+        text-transform: uppercase;
     }
 
     .panel {
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        padding: 5em 2em 2em;
-        justify-content: center;
-    }
-
-    .panelItem {
-        letter-spacing: 0;
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-    }
-
-    .panelItem::after {
-        font-size: 0.85rem;
-        top: 0;
-        left: 100%;
-        margin-left: var(--s-xxs);
-    }
-
-    .socials {
-        gap: var(--s-s);
-        padding-bottom: var(--s-s);
-    }
-
-    .socials a {
-        font-size: 0.95rem;
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-    }
-
-    .prelayers {
-        width: 100%;
+        padding: calc(var(--bar-h) + 1rem) var(--page-pad) calc(1.5rem + env(safe-area-inset-bottom, 0px));
     }
 }
 
-/* Small mobile */
-@media (max-width: 23.4375em) {
-    .header {
-        padding: 1.25em;
-    }
-
-    .panel {
-        padding: 4.5em 1.25em 2em;
-    }
-
-    .panelItem::after {
-        font-size: 0.75rem;
-    }
-
-    .panelList {
-        gap: var(--s-xs);
+/* Register pages carry their own navigation on desktop */
+@media (min-width: 64.01em) {
+    :global(body:has([data-page-header])) .wrapper {
+        display: none;
     }
 }

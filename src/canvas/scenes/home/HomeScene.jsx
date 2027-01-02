@@ -23,6 +23,9 @@ const BACKGROUND_Z = [-15, -30, -10];
 const BACKGROUND_SCALE = [8, 6, 5];
 // The background's depth stops shrinking with viewportScale below this, so the curved wall stays behind the logo on narrow screens.
 const BACKGROUND_MIN_DEPTH_SCALE = 0.6;
+// Below this viewportScale the line under the scene is too small to read on one row, so it is stacked and enlarged.
+const NARROW_SCALE = 0.5;
+const SUBTITLE_LINES = ['PRJNo::000', '_CREATIVE_/DEVELOPER', '/DIGITAL_/ARTIST', '~% /PRJ/PRT/V1'];
 const SUBTITLE_Y = [-10, -9, -7];
 const SUBTITLE_Z = [20, -5, -5];
 const SUBTITLE_SCALE = [1, 1, 0.9];
@@ -229,8 +232,14 @@ export default function HomeScene({ segmentsRef, streamRef, startAnimations = tr
 
                 {startAnimations && (
                     <group ref={subtitleRef}>
-                        <Text fontSize={0.6} font="/assets/fonts/Kode_Mono/static/KodeMono-Regular.ttf" color="#EEE">
-                            PRJNo::000 | _CREATIVE_/DEVELOPER | /DIGITAL_/ARTIST | ~% /PRJ/PRT/V1
+                        <Text
+                            fontSize={viewportScale < NARROW_SCALE ? 1.25 : 0.6}
+                            lineHeight={1.5}
+                            textAlign="center"
+                            font="/assets/fonts/Kode_Mono/static/KodeMono-Regular.ttf"
+                            color="#EEE"
+                        >
+                            {SUBTITLE_LINES.join(viewportScale < NARROW_SCALE ? '\n' : ' | ')}
                         </Text>
                     </group>
                 )}

@@ -1,18 +1,19 @@
+import RegisterLink from '@components/ui/RegisterLink';
 import { SITE } from '@config/site.config';
 import { useState } from 'react';
 
 const FILE_NAME = `${SITE.NAME.replaceAll(/\s+/g, '-')}-CV.pdf`;
 
 const LABELS = {
-    idle: 'DOWNLOAD CV',
-    busy: 'BUILDING CV…',
-    error: 'CV FAILED, RETRY',
+    idle: 'Download CV',
+    busy: 'Building CV…',
+    error: 'CV failed, retry',
 };
 
 // The PDF renderer is large, so it loads on first hover/focus instead of with the page
 const loadCv = () => import('../cv/CvDocument');
 
-export default function CvDownload({ className }) {
+export default function CvDownload() {
     const [state, setState] = useState('idle');
 
     async function handleClick() {
@@ -37,8 +38,8 @@ export default function CvDownload({ className }) {
     }
 
     return (
-        <button type="button" className={className} onClick={handleClick} onPointerEnter={loadCv} onFocus={loadCv} aria-busy={state === 'busy'}>
+        <RegisterLink onClick={handleClick} onPointerEnter={loadCv} onFocus={loadCv} aria-busy={state === 'busy'}>
             {LABELS[state]}
-        </button>
+        </RegisterLink>
     );
 }

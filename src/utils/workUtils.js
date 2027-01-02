@@ -22,3 +22,8 @@ export function sortItems(pages) {
             return (a.data.id || 0) - (b.data.id || 0);
         });
 }
+
+// Project data uses icon file names; pages and the CV show the product names
+const TOOL_NAMES = { AfterEffects: 'After Effects' };
+
+export const toolName = (name) => TOOL_NAMES[name] || name;

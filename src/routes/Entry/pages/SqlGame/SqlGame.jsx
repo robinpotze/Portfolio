@@ -1,10 +1,8 @@
-import ScrollReveal from '@components/ui/ScrollReveal';
-import CaseIntro from '@components/sections/CaseIntro/CaseIntro';
+import Artwork from '@components/ui/Artwork';
 import ComparisonBlock from '@components/sections/ComparisonBlock/ComparisonBlock';
 import DoubleImage from '@components/sections/DoubleImage/DoubleImage';
 import EvidenceRow from '@components/sections/EvidenceRow/EvidenceRow';
 import FeatureSplit from '@components/sections/FeatureSplit/FeatureSplit';
-import FullImage from '@components/sections/FullImage/FullImage';
 import HeroStatement from '@components/sections/HeroStatement/HeroStatement';
 import StatementBlock from '@components/sections/StatementBlock/StatementBlock';
 import WorkHeader from '@components/sections/WorkHeader/WorkHeader';
@@ -14,104 +12,88 @@ const assetPath = '/assets/img/work/ssgnl/sqlgame/';
 export default function SqlGame() {
     return (
         <>
-            {/* ── INTRO ── */}
-
-            <CaseIntro
-                src={`${assetPath}FullPage.webp`}
-                kicker="SOPRA STERIA / 2023–NOW"
-                heading="A game for learning SQL on a real database."
-                subtitle="Design and development, together with Iris as ideator and SQL expert."
-            />
-
             {/* ── CONTEXT ── */}
 
             <StatementBlock label="CONTEXT">
-                <h2>An internal training game</h2>
-                <ScrollReveal>
+                <h3>An internal training game</h3>
+                <p>
                     Sopra Steria commissioned Monster DB for its internal trainees. I design and develop it together with my colleague Iris. She is
                     the main ideator and the SQL expert, wrote all quests and learning material, and also develops on the side. The project started in
                     2023 and is still running.
-                </ScrollReveal>
+                </p>
             </StatementBlock>
 
-            <EvidenceRow
-                items={[
-                    { label: 'ROLE', value: 'Design and development' },
-                    { label: 'TEAM', value: 'Iris and me' },
-                    { label: 'DURATION', value: '2023 – ongoing' },
-                    { label: 'OUTPUT', value: 'Playable game, in pilot' },
-                ]}
-            />
+            <Artwork src={`${assetPath}FullPage.webp`} title="Overview" alt="Monster DB game screen." />
 
             {/* ── QUERY TOOL ── */}
 
             <WorkHeader
                 title="QUERY TOOL"
-                subtitle="001:::CORE_MECHANIC"
+                index="01"
+                subtitle="CORE MECHANIC"
                 description="A fully functional query tool that runs real SQL against a database. It is the core of the game."
             />
 
             <FeatureSplit src={`${assetPath}Components_Query.png`} alt="Query editor component breakdown." label="QUERY EDITOR">
                 <h3>Feedback from the database</h3>
-                <ScrollReveal>
-                    Players write SQL in the editor. The feedback is whatever the database returns: the result set, or its error message.
-                </ScrollReveal>
+                <p>Players write SQL in the editor. The feedback is whatever the database returns: the result set, or its error message.</p>
             </FeatureSplit>
 
             <StatementBlock label="DECISION">
-                <h2>Layered security</h2>
-                <ScrollReveal>
-                    Because players run real queries, we built layered security so each user can only access their own tables.
-                </ScrollReveal>
+                <h3>Layered security</h3>
+                <p>Because players run real queries, we built layered security so each user can only access their own tables.</p>
             </StatementBlock>
 
             <FeatureSplit src={`${assetPath}Components_Interactive.png`} alt="Global interactive components" label="INTERACTIVE" reverse={true}>
                 <h3>Supporting components</h3>
-                <ScrollReveal>Buttons, navigation tabs, input fields and status messages used across the game.</ScrollReveal>
+                <p>Buttons, navigation tabs, input fields and status messages used across the game.</p>
             </FeatureSplit>
 
             {/* ── WORLD ── */}
 
             <WorkHeader
                 title="WORLD MAP"
-                subtitle="002:::NAVIGATION"
+                index="02"
+                subtitle="NAVIGATION"
                 description="The map lets players immerse themselves in the game world. In a later version it will also carry more detailed feedback."
             />
 
-            <FullImage src={`${assetPath}BookPage_Map.png`} alt="World map page showing explorable regions." />
+            <Artwork src={`${assetPath}BookPage_Map.png`} alt="World map page showing explorable regions." />
 
             {/* ── QUEST SYSTEM ── */}
 
             <WorkHeader
                 title="QUESTS"
-                subtitle="003:::PROGRESSION"
+                index="03"
+                subtitle="PROGRESSION"
                 description="Iris turned SQL concepts into quests based on her expert knowledge: scenarios in which players have to analyse the database to move on."
             />
 
             <FeatureSplit src={`${assetPath}BookPage_Quests.png`} alt="Quest book page showing available missions." label="QUEST PAGE">
                 <h3>A quest step</h3>
-                <ScrollReveal>
+                <p>
                     When a step says "talk to the merchant", the player has to find the merchant's ID, find the table that uses that ID, and retrieve
                     the item from it.
-                </ScrollReveal>
+                </p>
             </FeatureSplit>
 
             <FeatureSplit src={`${assetPath}Components_Quests.png`} alt="Quest component breakdown." label="QUEST COMPONENTS" reverse={true}>
                 <h3>Quest building blocks</h3>
-                <ScrollReveal>The components I designed to show quests and their steps.</ScrollReveal>
+                <p>The components I designed to show quests and their steps.</p>
             </FeatureSplit>
 
             {/* ── BOOK PAGES ── */}
 
             <WorkHeader
                 title="THE BOOK"
-                subtitle="004:::INTERFACE"
+                index="04"
+                subtitle="INTERFACE"
                 description="The book holds the story, the player's journal and most of the interface, including SQL syntax, the database schema and the inventory."
             />
 
             <StatementBlock label="DECISION">
-                <h2>Why a book</h2>
-                <ScrollReveal>The game tells a story, so it made sense to make the interface itself a book.</ScrollReveal>
+                <h3>Why a book</h3>
+                <p>The game tells a story, so it made sense to make the interface itself a book.</p>
             </StatementBlock>
 
             <DoubleImage
@@ -159,21 +141,22 @@ export default function SqlGame() {
 
             <WorkHeader
                 title="ITERATION"
-                subtitle="005:::PROCESS"
+                index="05"
+                subtitle="PROCESS"
                 description="The game is still being iterated on. I change the designs and the code together."
             />
 
             <StatementBlock label="PROBLEM">
-                <h2>Where the wireframes stopped</h2>
-                <ScrollReveal>
+                <h3>Where the wireframes stopped</h3>
+                <p>
                     The wireframes set out layouts for interaction and information, but they did not cover things like branching quests and connected
                     information.
-                </ScrollReveal>
+                </p>
             </StatementBlock>
 
             <StatementBlock label="APPROACH">
-                <h2>Design and code in step</h2>
-                <ScrollReveal>As the game grew, I iterated on the code and the designs together so they kept matching.</ScrollReveal>
+                <h3>Design and code in step</h3>
+                <p>As the game grew, I iterated on the code and the designs together so they kept matching.</p>
             </StatementBlock>
 
             <ComparisonBlock
@@ -213,12 +196,12 @@ export default function SqlGame() {
             {/* ── CLOSING ── */}
 
             <HeroStatement label="OUTCOME">
-                <h2>Status and hindsight</h2>
-                <ScrollReveal>
+                <h3>Status and hindsight</h3>
+                <p>
                     The game is in use with a pilot group and in some classroom settings. Players find it fun, but still a bit confusing. Next time I
                     would define the requirements properly beforehand to avoid scope creep. I would also like more time for it: working on it on the
                     side has made progress slow.
-                </ScrollReveal>
+                </p>
             </HeroStatement>
 
             <EvidenceRow
