@@ -1,18 +1,11 @@
-import { EASING, REVEAL } from '@config/animation.config';
-import { motion } from 'motion/react';
 import styles from './StatementBlock.module.css';
 
+/** Label and heading on the left, text on the right; stacked on small screens. Children: one h3, then one text element. */
 export default function StatementBlock({ label, children }) {
     return (
-        <motion.section
-            className={styles.wrapper}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: REVEAL.DURATION, ease: EASING.EMPHASIZED }}
-        >
-            {label && <label className="section-label">{label}</label>}
+        <section className={styles.wrapper}>
+            {label && <p className="section-label">{label}</p>}
             {children}
-        </motion.section>
+        </section>
     );
 }

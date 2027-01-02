@@ -1,0 +1,64 @@
+.bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto minmax(12rem, 21.5rem);
+    align-items: center;
+    column-gap: 1.5rem;
+    min-height: 2.625rem;
+    padding: 0.375rem 1.5rem 0.375rem 1rem;
+    box-sizing: border-box;
+    color: var(--c-drk_100);
+    text-transform: uppercase;
+}
+
+.brand {
+    background: var(--c-brnd_100);
+}
+
+.light {
+    background: var(--c-lght_100);
+}
+
+.title {
+    font: var(--f-bar);
+}
+
+.icon {
+    width: 1.625rem;
+    height: 1.625rem;
+}
+
+.icon path {
+    vector-effect: non-scaling-stroke;
+}
+
+.decal {
+    opacity: 0.75;
+}
+
+.label {
+    font: var(--f-label);
+    text-align: right;
+}
+
+@media (max-width: 64em) {
+    .bar {
+        grid-template-columns: 1fr auto;
+        padding: 0.5rem 0.875rem;
+    }
+
+    .icon,
+    .decal {
+        display: none;
+    }
+}
+
+/* Long titles and labels do not fit side by side on a phone */
+@media (max-width: 48em) {
+    .bar {
+        grid-template-columns: 1fr;
+    }
+
+    .label {
+        text-align: left;
+    }
+}

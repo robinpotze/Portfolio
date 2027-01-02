@@ -1,33 +1,13 @@
-import PlsIcon from '@/assets/icons/PLS.svg?react';
-import ScrollReveal from '@components/ui/ScrollReveal';
-import { EASING, REVEAL } from '@config/animation.config';
-import { motion } from 'motion/react';
+import SectionBar from '@components/ui/SectionBar';
 import styles from './WorkHeader.module.css';
 
-export default function WorkHeader({ title, subtitle, description, note }) {
+/** Opens a numbered chapter of a case. */
+export default function WorkHeader({ index, title, subtitle, description, note }) {
     return (
-        <div className={styles.wrapper}>
-            <motion.div
-                className={styles.bar}
-                style={{ originX: 0 }}
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                    duration: REVEAL.MEDIUM_DURATION,
-                    ease: EASING.EMPHASIZED,
-                }}
-            >
-                <div className={styles.barContent}>
-                    <h3>{title}</h3>
-                    <PlsIcon aria-hidden="true" />
-                    <p className="deco-small">{subtitle}</p>
-                </div>
-            </motion.div>
-            <div className={styles.description}>
-                <ScrollReveal>{description}</ScrollReveal>
-                {note && <p className={`deco-tiny ${styles.note}`}>{note}</p>}
-            </div>
-        </div>
+        <header className={styles.wrapper}>
+            <SectionBar tone="light" title={`${index} / ${title}`} label={subtitle} />
+            <p className={styles.description}>{description}</p>
+            {note && <p className={styles.note}>{note}</p>}
+        </header>
     );
 }

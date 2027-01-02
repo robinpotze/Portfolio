@@ -1,0 +1,93 @@
+.ticket {
+    --stub-h: 2.875rem;
+    --perforation: 1px dashed rgba(10, 10, 10, 0.55);
+    border-radius: 4px;
+    background: var(--c-brnd_100);
+    color: var(--c-drk_100);
+    /* Notches at both ends of the stub's perforation */
+    mask-image:
+        radial-gradient(circle at 0 var(--stub-h), #0000 8px, #000 8.5px), radial-gradient(circle at 100% var(--stub-h), #0000 8px, #000 8.5px);
+    mask-composite: intersect;
+}
+
+.stub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--stub-h);
+    padding: 0 1.25rem;
+    font: var(--f-label);
+    text-transform: uppercase;
+}
+
+.barcode {
+    color: var(--c-drk_100);
+    scale: 0.64;
+    transform-origin: right center;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    border-top: var(--perforation);
+}
+
+.fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem 1.25rem 1.75rem;
+}
+
+.fact + .fact {
+    border-left: var(--perforation);
+}
+
+.fact dt {
+    font: var(--f-label);
+    text-transform: uppercase;
+}
+
+.fact dd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin: 0;
+}
+
+.value {
+    font:
+        clamp(1.25rem, 1.75vw, 1.5rem) / 1.28 'Lora',
+        serif;
+    text-wrap: balance;
+}
+
+.detail {
+    font:
+        1rem / 1.45 'Alata',
+        sans-serif;
+}
+
+@media (max-width: 64em) {
+    .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .fact {
+        display: grid;
+        grid-template-columns: 5rem minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .fact + .fact {
+        border-top: var(--perforation);
+        border-left: 0;
+    }
+
+    /* Label on the first line of the answer */
+    .fact dt {
+        line-height: 1.6rem;
+    }
+}

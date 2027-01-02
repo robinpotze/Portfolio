@@ -1,5 +1,6 @@
 .page {
     min-height: 100dvh;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -17,12 +18,12 @@
 
 .status {
     font: var(--f-deco-small);
-    color: var(--c-brnd_-100);
+    color: var(--c-error_text);
 }
 
 .message {
     font: var(--f-paragraph);
-    color: var(--c-lght_60);
+    color: var(--c-lght_100);
 }
 
 .links {
@@ -32,8 +33,11 @@
 }
 
 .link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
     font: var(--f-func);
-    padding: var(--s-xs) var(--s-s);
+    padding: 0 var(--s-s);
     border: 1px solid var(--c-lght_40);
     color: var(--c-lght_100);
     text-decoration: none;

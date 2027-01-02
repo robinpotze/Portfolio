@@ -117,7 +117,7 @@ void main() {
     vec2 vigUv = vUv - 0.5;
     float brightBanner = smoothstep(0.35, 0.75, uBannerLuma);
     float vignette = dot(vigUv, vigUv) * mix(1.5, 0.9, brightBanner);
-    float centerShade = mix(0.55, 0.1, brightBanner);
+    float centerShade = mix(0.25, 0.1, brightBanner);
     color *= mix(centerShade, 1.0, vignette);
 
     gl_FragColor = vec4(mix(uEdgeColor * 1.6, color, max(edge, step(0.999, uDissolve))), 1.0);

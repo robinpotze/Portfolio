@@ -23,7 +23,15 @@ const CARD_QUALITY = {
 const HOVER_DAMPING = 4;
 
 const PLANE_SIZE = new THREE.Vector2(CARD_WIDTH, CARD_HEIGHT);
-const LABEL = { color: getCSSVariable('--c-LGHT') || '#eee', anchorX: 'center', anchorY: 'middle' };
+// A soft dark halo keeps the labels readable on busy banners.
+const LABEL = {
+    color: getCSSVariable('--c-LGHT') || '#eee',
+    anchorX: 'center',
+    anchorY: 'middle',
+    outlineColor: '#0a0a0a',
+    outlineWidth: CARD_HEIGHT * 0.002,
+    outlineBlur: CARD_HEIGHT * 0.02,
+};
 const MONO_FONT = '/assets/fonts/Kode_Mono/static/KodeMono-Regular.ttf';
 const TITLE_FONT = '/assets/fonts/Orbitron/static/Orbitron-Medium.ttf';
 
@@ -31,7 +39,11 @@ const TITLE_FONT = '/assets/fonts/Orbitron/static/Orbitron-Medium.ttf';
 const HIT_DISSOLVE = 0.5;
 
 // The skill tags sit back a little behind the title; text opacities are written per frame, so the base lives here.
-const TAGS_OPACITY = 0.8;
+const OUTLINE_OPACITY = 0.85;
+
+// Text sizes and heights as fractions of the card's height. A phone card is about 170px high, so its labels are larger.
+const TYPE = { year: 0.045, yearY: 0.1, title: 0.11, titleY: 0, subtitle: 0.05, tags: 0.034, tagsWidth: 0.8 };
+const TYPE_COMPACT = { year: 0.08, yearY: 0.24, title: 0.14, titleY: 0.11, subtitle: 0.08, tags: 0.078, tagsWidth: 0.94 };
 
 // Raycasting ignores `visible`, so a hidden card (or one inside the hidden rig) must not take pointer events.
 function isShown(object) {
@@ -43,7 +55,7 @@ function isShown(object) {
     return true;
 }
 
-export default function WorkCard({ item, index, visible = true, onNavigate, noiseTexture, centerednessRef, presenceRef }) {
+export default function WorkCard({ item, compact = false, index, visible = true, onNavigate, noiseTexture, centerednessRef, presenceRef }) {
     const groupRef = useRef();
     const cardMaterialRef = useRef();
     const overlayRef = useRef();
@@ -57,6 +69,8 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
     useCursor(hovered);
     const { quality } = useQuality();
     const isLowQuality = quality === 'low';
+
+    const type = compact ? TYPE_COMPACT : TYPE;
 
     const { data, key: pageKey } = item;
     const texture = useTexture(data.banner || '/assets/img/logo/logo.png');
@@ -95,10 +109,12 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
         for (const text of textRefs.current) {
             if (text) {
                 text.fillOpacity = dissolve;
+                text.outlineOpacity = dissolve * OUTLINE_OPACITY;
             }
         }
         if (tagsRef.current) {
-            tagsRef.current.fillOpacity = dissolve * TAGS_OPACITY;
+            tagsRef.current.fillOpacity = dissolve;
+            tagsRef.current.outlineOpacity = dissolve * OUTLINE_OPACITY;
         }
         if (overlayRef.current) {
             overlayRef.current.visible = dissolve >= 1;
@@ -162,21 +178,27 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
                     <Text
                         {...LABEL}
                         font={MONO_FONT}
-                        fontSize={CARD_HEIGHT * 0.045}
-                        position={[0, CARD_HEIGHT * 0.1, 0.1]}
+                        fontSize={CARD_HEIGHT * type.year}
+                        position={[0, CARD_HEIGHT * type.yearY, 0.1]}
                         ref={(el) => (textRefs.current[0] = el)}
                     >
                         {data?.year?.toString() || ''}
                     </Text>
-                    <Text {...LABEL} font={TITLE_FONT} fontSize={CARD_HEIGHT * 0.11} position={[0, 0, 0.12]} ref={(el) => (textRefs.current[1] = el)}>
+                    <Text
+                        {...LABEL}
+                        font={TITLE_FONT}
+                        fontSize={CARD_HEIGHT * type.title}
+                        position={[0, CARD_HEIGHT * type.titleY, 0.12]}
+                        ref={(el) => (textRefs.current[1] = el)}
+                    >
                         {data?.title || pageKey}
                     </Text>
                     {data.subtitle && (
                         <Text
                             {...LABEL}
                             font={MONO_FONT}
-                            fontSize={CARD_HEIGHT * 0.05}
-                            position={[0, -CARD_HEIGHT * 0.1, 0.1]}
+                            fontSize={CARD_HEIGHT * type.subtitle}
+                            position={[0, CARD_HEIGHT * (type.titleY - 0.1 - (type.subtitle - 0.05)), 0.1]}
                             ref={(el) => (textRefs.current[2] = el)}
                         >
                             {data.subtitle.toUpperCase()}
@@ -186,11 +208,11 @@ export default function WorkCard({ item, index, visible = true, onNavigate, nois
                         {...LABEL}
                         anchorY="top"
                         font={MONO_FONT}
-                        fontSize={CARD_HEIGHT * 0.032}
-                        maxWidth={CARD_WIDTH * 0.8}
+                        fontSize={CARD_HEIGHT * type.tags}
+                        maxWidth={CARD_WIDTH * type.tagsWidth}
                         lineHeight={1.5}
                         textAlign="center"
-                        position={[0, -CARD_HEIGHT * (data.subtitle ? 0.17 : 0.09), 0.1]}
+                        position={[0, CARD_HEIGHT * (type.titleY - (data.subtitle ? 0.17 : 0.09) - (type.subtitle - 0.05)), 0.1]}
                         ref={tagsRef}
                     >
                         {tags}

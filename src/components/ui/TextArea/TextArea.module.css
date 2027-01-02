@@ -77,7 +77,8 @@
 }
 
 .textarea::placeholder {
-    color: var(--c-lght_40);
+    color: #a3abae;
+    opacity: 1;
 }
 
 .textarea:focus {

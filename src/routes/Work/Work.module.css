@@ -6,8 +6,11 @@
     left: 50%;
     transform: translateX(-50%);
     font: var(--f-func-small);
-    color: var(--c-lght_40);
+    color: var(--c-lght_100);
     text-transform: uppercase;
+    white-space: nowrap;
+    padding: var(--s-xs) var(--s-s);
+    background: var(--c-drk_100);
     pointer-events: none;
     z-index: 1;
     animation: fadeHint 3s ease-out forwards;

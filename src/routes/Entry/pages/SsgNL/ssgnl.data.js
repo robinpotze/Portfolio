@@ -7,6 +7,17 @@ export const Data = {
     synopsis: 'Brand identity, board games and chatbot design at Sopra Steria.',
     description:
         'Game, graphic and motion design at Sopra Steria Nederland since 2025: the identity for the AUTO|Q test automation chapter, two educational board games for events and customer meetings, and the interface of an internal HR chatbot.',
+    intro: {
+        kicker: 'SOPRA STERIA / 2025–NOW',
+        heading: 'Brand, board game and interface design at Sopra Steria.',
+        role: 'Game, graphic and motion designer, working with different stakeholders per product.',
+    },
+    context: [
+        { label: 'Role', value: 'Game, graphic and motion design', detail: 'Four products' },
+        { label: 'Team', value: 'Changes per product', detail: 'Each has its own stakeholders' },
+        { label: 'Duration', value: 'Since 2025', detail: 'Still running' },
+        { label: 'Output', value: 'Identity, games, chatbot', detail: 'AUTO|Q, two board games, HR chatbot' },
+    ],
     summary: {
         project: 'The AUTO|Q identity, two educational board games and an HR chatbot.',
         role: 'Game, graphic and motion design.',

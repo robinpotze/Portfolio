@@ -1,28 +1,12 @@
 .wrapper {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: var(--s-s);
-    padding: 0 var(--gutter);
-    margin: 0 auto;
-    max-width: var(--content-max-width);
-    min-height: 50vh;
-}
-
-.wrapper h2 {
-    font: var(--f-hdr_2);
-    letter-spacing: var(--ls-head);
-    color: var(--c-lght_100);
-    line-height: 1.1;
-}
-
-.wrapper p {
-    font: var(--f-paragraph);
-    color: var(--c-lght_60);
+    gap: 2.5rem;
+    margin-top: var(--chapter-gap);
 }
 
 @media (max-width: 48em) {
     .wrapper {
-        min-height: 30vh;
+        gap: 1.5rem;
     }
 }

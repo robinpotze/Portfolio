@@ -89,12 +89,12 @@ export default function Ticket({ section, index, state, onToggle }) {
                 <div className={styles.stub}>
                     <motion.div layout="position" transition={glide} className={styles.stubText}>
                         <p className={styles.stubNumber}>{number}</p>
-                        <p className="functional-tiny">RECORD</p>
+                        <p className={styles.stubWord}>RECORD</p>
                     </motion.div>
                 </div>
                 <motion.div layout="position" transition={glide} className={styles.label}>
                     <h2 className={styles.ticketTitle}>{title}</h2>
-                    <p>{metadata}</p>
+                    <p className={styles.metadata}>{metadata}</p>
                 </motion.div>
                 {isOpen && <span className={styles.closeSlot}>{plus}</span>}
             </div>
@@ -106,7 +106,7 @@ export default function Ticket({ section, index, state, onToggle }) {
                 </motion.section>
             ) : (
                 <div className={styles.footer}>
-                    <motion.p className="functional-tiny" {...contentFade}>
+                    <motion.p className={styles.openWord} {...contentFade}>
                         OPEN
                     </motion.p>
                     {plus}

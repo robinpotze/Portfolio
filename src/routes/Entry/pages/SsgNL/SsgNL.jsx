@@ -1,10 +1,8 @@
-import ScrollReveal from '@components/ui/ScrollReveal';
-import CaseIntro from '@components/sections/CaseIntro/CaseIntro';
+import Artwork from '@components/ui/Artwork';
 import ComparisonBlock from '@components/sections/ComparisonBlock/ComparisonBlock';
 import DoubleImage from '@components/sections/DoubleImage/DoubleImage';
 import EvidenceRow from '@components/sections/EvidenceRow/EvidenceRow';
 import FeatureSplit from '@components/sections/FeatureSplit/FeatureSplit';
-import FullImage from '@components/sections/FullImage/FullImage';
 import HeroStatement from '@components/sections/HeroStatement/HeroStatement';
 import StatementBlock from '@components/sections/StatementBlock/StatementBlock';
 import WorkHeader from '@components/sections/WorkHeader/WorkHeader';
@@ -14,45 +12,30 @@ const assetPath = '/assets/img/work/ssgnl/';
 export default function SsgNL() {
     return (
         <>
-            {/* ── INTRO ── */}
-
-            <CaseIntro
-                src={`${assetPath}autoq/MAIN.mp4`}
-                kicker="SOPRA STERIA / 2025–NOW"
-                heading="Brand, board game and interface design at Sopra Steria."
-                subtitle="Game, graphic and motion designer, working with different stakeholders per product."
-            />
-
             {/* ── CONTEXT ── */}
 
             <StatementBlock label="CONTEXT">
-                <h2>Four products for Sopra Steria Nederland</h2>
-                <ScrollReveal>
+                <h3>Four products for Sopra Steria Nederland</h3>
+                <p>
                     Since 2025 I have worked as game designer, graphic designer and motion designer on four products, each with its own stakeholders:
                     the AUTO|Q identity, two educational board games, and an HR chatbot.
-                </ScrollReveal>
+                </p>
             </StatementBlock>
 
-            <EvidenceRow
-                items={[
-                    { label: 'ROLE', value: 'Game, graphic and motion design' },
-                    { label: 'TEAM', value: 'Different stakeholders per product' },
-                    { label: 'DURATION', value: '2025 – ongoing' },
-                    { label: 'OUTPUT', value: 'Identity, board games, chatbot UI' },
-                ]}
-            />
+            <Artwork src={`${assetPath}autoq/MAIN.mp4`} title="Overview" alt="AUTO|Q motion design." />
 
             {/* ── AUTO|Q ── */}
 
             <WorkHeader
                 title="AUTO|Q"
-                subtitle="001:::BRANDING"
+                index="01"
+                subtitle="BRANDING"
                 description="AUTO|Q is the test automation chapter of Sopra Steria Nederland. Over several projects I delivered its logo, identity and other UI."
             />
 
             <StatementBlock label="APPROACH">
-                <h2>Material for chapter events</h2>
-                <ScrollReveal>The briefs differed per project. Most asked for promotional material for the events the chapter runs.</ScrollReveal>
+                <h3>Material for chapter events</h3>
+                <p>The briefs differed per project. Most asked for promotional material for the events the chapter runs.</p>
             </StatementBlock>
 
             <DoubleImage
@@ -85,7 +68,8 @@ export default function SsgNL() {
 
             <WorkHeader
                 title="AGILE MATURITY"
-                subtitle="002:::BOARD_GAME"
+                index="02"
+                subtitle="BOARD GAME"
                 description="A board game for events and customer meetings. It teaches players about agile maturity and shows where Sopra Steria's experts can help. It later became the base for the cybersecurity game."
             />
 
@@ -104,20 +88,20 @@ export default function SsgNL() {
 
             <FeatureSplit src={`${assetPath}agilegame/PLATO CARD.png`} alt="PLATO situation card for the Agile Maturity game." label="CARD SYSTEM">
                 <h3>Questions, tokens and five pillars</h3>
-                <ScrollReveal>
+                <p>
                     The game follows the five PLATO pillars: Portfolio Management, Leadership, AI & Data, Team & Employees and Organisation Design.
                     PLATO situation cards describe an event, and players guess which pillar it belongs to. Question cards test knowledge directly and
                     reward tokens when answered correctly. Players invest those tokens in the Skill Board. The game ends on time, and the final score
                     shows how well players balanced their investment across the five pillars. A game leader from Sopra Steria runs each session.
-                </ScrollReveal>
+                </p>
             </FeatureSplit>
 
             <StatementBlock label="DECISION">
-                <h2>Tokens per pillar</h2>
-                <ScrollReveal>
+                <h3>Tokens per pillar</h3>
+                <p>
                     Tokens are earned per pillar, so players see how knowledgeable they are in each one and where they need more help from Sopra
                     Steria's experts.
-                </ScrollReveal>
+                </p>
             </StatementBlock>
 
             <DoubleImage
@@ -167,19 +151,20 @@ export default function SsgNL() {
 
             <WorkHeader
                 title="CYBERSECURITY"
-                subtitle="003:::BOARD_GAME"
+                index="03"
+                subtitle="BOARD GAME"
                 description="A board game for marketing and education at events and customer meetings. It teaches cybersecurity and shows the added value of Sopra Steria. I designed the board, cards, rulebook and 3D renders."
             />
 
-            <FullImage src={`${assetPath}cybersec/CyberSec_Render.png`} alt="3D render of the Cybersecurity board game." />
+            <Artwork src={`${assetPath}cybersec/CyberSec_Render.png`} alt="3D render of the Cybersecurity board game." />
 
             <FeatureSplit src={`${assetPath}cybersec/CyberSec_Board.png`} alt="Board layout for the Cybersecurity game." label="DECISION">
                 <h3>Five domains from PLATO</h3>
-                <ScrollReveal>
+                <p>
                     I took the five PLATO domains from the agile game and renamed them for cybersecurity as C.Y.B.E.R.: Crisis Management, Yield
                     Protection, Breach Readiness, Enterprise Governance and Resilience Operations. Players roll dice to move and draw cards that test
                     their knowledge per domain; the questions get harder as a player's level rises.
-                </ScrollReveal>
+                </p>
             </FeatureSplit>
 
             <DoubleImage
@@ -195,18 +180,19 @@ export default function SsgNL() {
                 ]}
             />
 
-            <FullImage src={`${assetPath}cybersec/CyberSec_Render_Top.png`} alt="Top-down render of the Cybersecurity board game." thin />
+            <Artwork src={`${assetPath}cybersec/CyberSec_Render_Top.png`} alt="Top-down render of the Cybersecurity board game." />
 
             <StatementBlock label="APPROACH">
-                <h2>Testing</h2>
-                <ScrollReveal>The game was played at an event and tested by Sopra Steria's cybersecurity experts.</ScrollReveal>
+                <h3>Testing</h3>
+                <p>The game was played at an event and tested by Sopra Steria's cybersecurity experts.</p>
             </StatementBlock>
 
             {/* ── CHATBOT ── */}
 
             <WorkHeader
                 title="CHATBOT"
-                subtitle="004:::CONVERSATIONAL_UI"
+                index="04"
+                subtitle="CONVERSATIONAL UI"
                 description="One of the first AI projects at Sopra Steria: a general-purpose HR support bot for information within the company. I only did the design."
             />
 
@@ -230,12 +216,12 @@ export default function SsgNL() {
             {/* ── CLOSING ── */}
 
             <HeroStatement label="OUTCOME">
-                <h2>Status and hindsight</h2>
-                <ScrollReveal>
+                <h3>Status and hindsight</h3>
+                <p>
                     As far as I know, the Agile Maturity game is still in use, and the AUTO|Q promotional material did its job well. The chatbot has
                     been discontinued, and I never heard whether the cybersecurity game was a success. In hindsight I would spend more time on the
                     motion design material, and make the board games more game-like and fun.
-                </ScrollReveal>
+                </p>
             </HeroStatement>
 
             <EvidenceRow

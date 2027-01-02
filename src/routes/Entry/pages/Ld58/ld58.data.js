@@ -7,6 +7,17 @@ export const Data = {
     synopsis: '3D art, branding and sound for a 72-hour Ludum Dare game.',
     description:
         'DDD (Day Drinking Day), a cap-collecting game in a bachelor pad, made in 72 hours for Ludum Dare 58 with developer Cyril Ojoga. I modelled the whole environment and made the TV content, the branding, sixteen knock-off beer labels and all sound effects.',
+    intro: {
+        kicker: 'LUDUM DARE 58 / 2025',
+        heading: 'A cap-collecting game in a bachelor pad, made in 72 hours.',
+        role: 'Artist and co-designer, with Cyril Ojoga as developer.',
+    },
+    context: [
+        { label: 'Role', value: 'Art, sound, co-design', detail: 'Every model, label and sound effect' },
+        { label: 'Team', value: 'Two people', detail: 'Cyril Ojoga, developer, and me' },
+        { label: 'Duration', value: '72 hours', detail: 'Ludum Dare 58, 2025' },
+        { label: 'Output', value: 'WebGL game', detail: 'Built in Unity' },
+    ],
     summary: {
         project: 'A cap-collecting game in a bachelor pad, made in 72 hours for Ludum Dare 58.',
         role: 'All art, branding and sound effects, and co-design with developer Cyril Ojoga.',

@@ -1,10 +1,8 @@
-import ScrollReveal from '@components/ui/ScrollReveal';
-import CaseIntro from '@components/sections/CaseIntro/CaseIntro';
+import Artwork from '@components/ui/Artwork';
 import ComparisonBlock from '@components/sections/ComparisonBlock/ComparisonBlock';
 import DoubleImage from '@components/sections/DoubleImage/DoubleImage';
 import EvidenceRow from '@components/sections/EvidenceRow/EvidenceRow';
 import FeatureSplit from '@components/sections/FeatureSplit/FeatureSplit';
-import FullImage from '@components/sections/FullImage/FullImage';
 import HeroStatement from '@components/sections/HeroStatement/HeroStatement';
 import ImageGrid from '@components/sections/ImageGrid/ImageGrid';
 import StatementBlock from '@components/sections/StatementBlock/StatementBlock';
@@ -78,52 +76,35 @@ const CHANNEL_IMAGES = [
 export default function Ld58() {
     return (
         <>
-            {/* ── INTRO ── */}
-
-            <CaseIntro
-                src={`${assetPath}Marketing/MARKET_Wallpaper.png`}
-                kicker="LUDUM DARE 58 / 2025"
-                heading="A cap-collecting game in a bachelor pad, made in 72 hours."
-                subtitle="Artist and co-designer, with Cyril Ojoga as developer."
-            />
-
             {/* ── CONTEXT ── */}
 
             <StatementBlock label="CONTEXT">
-                <h2>Ludum Dare 58: collection</h2>
-                <ScrollReveal>
+                <h3>Ludum Dare 58: collection</h3>
+                <p>
                     Ludum Dare is a game jam; the theme for edition 58 was collection. I made DDD (Day Drinking Day): Thanks to the Power of Day
                     Drinking I've Achieved God-Tier Cap Collection with Cyril Ojoga in Unity, in 72 hours. I was the artist, he was the developer, and
                     we designed it together. The player opens a beer, collects the cap and throws the bottle.
-                </ScrollReveal>
+                </p>
             </StatementBlock>
-
-            <EvidenceRow
-                items={[
-                    { label: 'ROLE', value: 'Art, sound, co-design' },
-                    { label: 'TEAM', value: 'Cyril Ojoga and me' },
-                    { label: 'DURATION', value: '72 hours' },
-                    { label: 'OUTPUT', value: 'WebGL game in Unity' },
-                ]}
-            />
 
             {/* ── ENVIRONMENT ── */}
 
             <WorkHeader
                 title="THE PAD"
-                subtitle="001:::ENVIRONMENT"
+                index="01"
+                subtitle="ENVIRONMENT"
                 description="I modelled everything in the game: the bachelor pad of a single guy who owns the bare minimum."
             />
 
             <StatementBlock label="DECISION">
-                <h2>Realistic, within WebGL</h2>
-                <ScrollReveal>
+                <h3>Realistic, within WebGL</h3>
+                <p>
                     I aimed for as realistic as possible within the limits of WebGL. A sparse bachelor pad fit the day-drinking theme. We built for
                     WebGL because more people play browser games during game jams.
-                </ScrollReveal>
+                </p>
             </StatementBlock>
 
-            <FullImage
+            <Artwork
                 src={`${assetPath}Environment/ENV_Chair.png`}
                 alt="An interior view of the bachelor pad — armchair, clutter, and warm lighting."
             />
@@ -166,20 +147,19 @@ export default function Ld58() {
 
             <WorkHeader
                 title="TELEVISION"
-                subtitle="002:::GAME_DESIGN"
+                index="02"
+                subtitle="GAME DESIGN"
                 description="Apart from throwing bottles, the TV is the main source of entertainment. It shows the tutorial, random videos and other effects."
             />
 
             <StatementBlock label="APPROACH">
-                <h2>Bonk to switch channels</h2>
-                <ScrollReveal>
-                    When a bottle hits the TV, it gets bonked and switches channels. The tutorials are some of those channels.
-                </ScrollReveal>
+                <h3>Bonk to switch channels</h3>
+                <p>When a bottle hits the TV, it gets bonked and switches channels. The tutorials are some of those channels.</p>
             </StatementBlock>
 
             <StatementBlock label="DECISION">
-                <h2>A tutorial on TV</h2>
-                <ScrollReveal>The tutorial is inspired by BioShock, where a TV shows the player what to do to play the game.</ScrollReveal>
+                <h3>A tutorial on TV</h3>
+                <p>The tutorial is inspired by BioShock, where a TV shows the player what to do to play the game.</p>
             </StatementBlock>
 
             <ImageGrid images={TUTORIAL_IMAGES} columns={2} label="TUTORIAL" heading="Tutorial channels" />
@@ -190,7 +170,8 @@ export default function Ld58() {
 
             <WorkHeader
                 title="BRAND"
-                subtitle="003:::IDENTITY"
+                index="03"
+                subtitle="IDENTITY"
                 description="The logo, logotype and thumbnail for the game, and sixteen knock-off beer labels for the bottles."
             />
 
@@ -209,33 +190,33 @@ export default function Ld58() {
 
             <FeatureSplit src={`${assetPath}Marketing/MARKET_Logotype.png`} alt="Logotype design for the LD58 entry." reverse label="LOGOTYPE">
                 <h3>The DDD logotype</h3>
-                <ScrollReveal>Used on the promotional material and the in-game screens.</ScrollReveal>
+                <p>Used on the promotional material and the in-game screens.</p>
             </FeatureSplit>
 
             <StatementBlock label="DECISION">
-                <h2>Knock-off brands</h2>
-                <ScrollReveal>
+                <h3>Knock-off brands</h3>
+                <p>
                     Real beer brands were not an option because of copyright, and knock-offs sold the game's universe better. The sixteen labels are
                     the part of this project I am most proud of.
-                </ScrollReveal>
+                </p>
             </StatementBlock>
 
             <ImageGrid images={BRAND_IMAGES} columns={4} label="BEER LABELS" heading="Sixteen beer labels" />
 
             {/* ── AUDIO ── */}
 
-            <WorkHeader title="AUDIO" subtitle="004:::SOUND" description="I made all sound effects in FL Studio." />
+            <WorkHeader title="AUDIO" index="04" subtitle="SOUND" description="I made all sound effects in FL Studio." />
 
             {/* ── CLOSING ── */}
 
             <HeroStatement label="OUTCOME">
-                <h2>Results and hindsight</h2>
-                <ScrollReveal>
+                <h3>Results and hindsight</h3>
+                <p>
                     The game ranked 326th overall, with a 3.6 average from 27 ratings. Its best category was Humor, at 82nd. Players liked switching
                     channels with bottles; one wrote, "Finding out you could switch channels with the bottles was fun!" The most common criticism was
                     the missing drinking animation. Others found switching between E and the left mouse button confusing, and missed music and being
                     able to walk around the room. Next time I would outsource some of the artwork and spend more time on animation and game feel.
-                </ScrollReveal>
+                </p>
             </HeroStatement>
 
             <EvidenceRow

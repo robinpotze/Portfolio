@@ -138,6 +138,7 @@ export default function WorkScene({ items = [], segmentsRef, streamRef, onCardNa
                         <WorkCard
                             key={item.key}
                             item={item}
+                            compact={isMobile}
                             index={i}
                             visible={Math.abs(i - visibleCenter) <= 1}
                             presenceRef={presenceRef}

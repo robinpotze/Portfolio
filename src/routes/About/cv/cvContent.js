@@ -1,12 +1,8 @@
 import { LINKEDIN, SITE, SOCIALS } from '@config/site.config';
 import { pagesData } from '@routes/Entry/pages/autogen';
-import { sortItems } from '@utils/workUtils';
+import { sortItems, toolName } from '@utils/workUtils';
 import { ABOUT_DATA, ABOUT_INTRO } from '../about.data';
 
-// Project data uses icon file names; the CV shows the product names
-const TOOL_NAMES = { AfterEffects: 'After Effects' };
-
-const toolName = (name) => TOOL_NAMES[name] || name;
 const unique = (list) => [...new Set(list)];
 const displayUrl = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const dateRange = (date) => date.replace('-', '–');

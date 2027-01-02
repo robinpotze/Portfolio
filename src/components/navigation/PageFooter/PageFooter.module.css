@@ -1,0 +1,36 @@
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-s);
+    padding: 2rem 0 calc(2rem + env(safe-area-inset-bottom, 0px));
+    font: var(--f-label);
+    text-transform: uppercase;
+}
+
+.signature {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--c-lght_100);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.contact:hover,
+.contact:focus-visible {
+    color: var(--c-brnd_100);
+}
+
+@media (max-width: 48em) {
+    .identity {
+        display: none;
+    }
+}
